@@ -7,3 +7,6 @@ apps/server/data/
 *.log
 *.tsbuildinfo
 .DS_Store
+
+# Demo video production files (large media, not source)
+demo-video/
