@@ -67,7 +67,7 @@ talk", and join as audience from a phone or a second tab. Two-tab test instructi
 
 Done: real-mode tests of recognition sessions, voice, questions and limits; deployed at
 https://seigai.onrender.com on Render's free plan with a Neon Postgres (talks and usage survive
-restarts) and Groq AI fixes; a GitHub Actions schedule keeps it awake through Jan 6.
+restarts) and Groq AI fixes; an UptimeRobot monitor visits it every 5 minutes so it never sleeps.
 
 1. **Real recognition test** with a consented ASL clip through OBS Virtual Camera
    (`docs/09` Step 3, about 3 minutes of quota). Add the accuracy notes above.
