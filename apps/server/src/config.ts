@@ -25,6 +25,8 @@ const envSchema = z
     SIGN_SPEAK_BASE_URL: z.url().default("https://api.sign-speak.com/v1"),
     SIGN_SPEAK_LIVE_MODEL: z.string().default("iris.5.glance"),
     SIGN_SPEAK_INTERIM_MODEL: z.string().default("iris.5.glimpse"),
+    /** Continuous mode: how soon words lock. "eager" voices a presenter who signs without pauses. */
+    SIGN_SPEAK_EAGERNESS: z.enum(["eager", "balanced", "patient"]).default("eager"),
     SIGN_SPEAK_TTS_MODEL: z.string().default("tts.1"),
     SIGN_SPEAK_ASR_MODEL: z.string().default("asr.1"),
     SIGN_SPEAK_TRY_PREVIEW: flag(true),

@@ -139,7 +139,8 @@ export function useRecognition(onLine: (line: FinalLine) => void) {
     // Minutes or today's visitor sessions are used up: starting again cannot work.
     quotaOut: ["quota_exceeded", "daily_limit"].includes(endedReason ?? "") || ["quota_exceeded", "daily_limit"].includes(error?.code ?? ""),
     start: () => connect(false),
-    stop: () => session.current?.hangUp("user"),
+    // Lets IRIS lock and voice the last words before the call ends.
+    stop: () => session.current?.finish("user"),
     startSigning: () => session.current?.startSigning(),
     stopSigning: () => session.current?.stopSigning(),
   };

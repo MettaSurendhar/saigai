@@ -263,7 +263,23 @@ say so; "Real test" means only a real session can confirm it.
   3.5–5 s in total (one cold call took 9.6 s). Text to speech for a one-sentence line plays within
   about 2–3 s of the line, including the 1 s send delay.
 - Q8 (Location header) is still unverified; hang-up also works through the `session.id` fallback.
-- Not yet tested for real: recognition accuracy on real signing (needs a consented ASL clip).
+
+**Recognition test with real signing (Dec 27, 2026, about 2.5 minutes of quota).** Two openly
+licensed videos played as the camera of the live page: CDC "ASL Video Series – Parents Supporting
+Children" (public domain, with transcript) and Tyler Hetu "Deaf culture intro" (CC BY 3.0, the
+signer's own upload), both from Wikimedia Commons.
+- Admission: 7.5–22 s to "Ready" on Dec 27 (POST /calls up to 9 s, then the waiting room), slower
+  than Dec 23.
+- Continuous mode locks phrases in large chunks: with `eagerness: "balanced"` only 2 phrases locked
+  in 35 s of fluent signing (and none of the rest reached the room); with `"eager"` 4–5 lines per
+  50 s, about every 10 s. Seigai now sends `eager` (setting `SIGN_SPEAK_EAGERNESS`).
+- No `slr.started` events arrive with sign activity detection on; `slr.transcript.done` comes only
+  after `slr.stop`. Hanging up without `slr.stop` lost the unlocked tail (10–20 s of signing);
+  Stop and the session limit now send `slr.stop` and wait up to 4 s for the done event.
+- Accuracy: the Deaf culture video came out as coherent, on-topic sentences ("The Deaf community
+  is not considered disabled or ill, but is often referred to as a linguistic minority group…").
+  The CDC video kept phrases ("When parents", "Children may feel") and the gist, but not the
+  exact sentences of the transcript.
 
 Other facts from the docs, used in M1:
 - Error body: `{ "error": { "type", "code", "message", "param" }, "request_id" }`; header

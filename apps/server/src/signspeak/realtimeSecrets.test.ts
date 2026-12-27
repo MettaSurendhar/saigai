@@ -25,7 +25,7 @@ describe("buildSecretRequest", () => {
           interim: { model: "iris.5.glimpse", rate_hz: 2 },
           fps: 15,
           continuous: true,
-          eagerness: "balanced",
+          eagerness: "eager",
           sign_activity_detection: { enabled: true, autotrigger: true },
         },
       },

@@ -22,7 +22,7 @@ export interface RealtimeSecrets {
   mintQuestion(hint: string, metadata: SecretMetadata): Promise<MintedSecret>;
 }
 
-type SlrConfig = Pick<Config, "SIGN_SPEAK_LIVE_MODEL" | "SIGN_SPEAK_INTERIM_MODEL">;
+type SlrConfig = Pick<Config, "SIGN_SPEAK_LIVE_MODEL" | "SIGN_SPEAK_INTERIM_MODEL"> & Partial<Pick<Config, "SIGN_SPEAK_EAGERNESS">>;
 
 const NEXT_MODE: Record<RealtimeMode, RealtimeMode | undefined> = { A: "B", B: "C", C: undefined };
 const SECRET_LIFETIME_SECONDS = 60;
@@ -37,7 +37,9 @@ export function buildSecretRequest(mode: RealtimeMode, config: SlrConfig, metada
   const betas: string[] = [];
   if (mode === "A") {
     slr.continuous = true;
-    slr.eagerness = "balanced";
+    // Real test (Dec 27): "balanced" locked only 2 phrases in 35 s of fluent signing, so
+    // almost nothing was voiced. "eager" locks sooner and corrects less (docs: guides/realtime).
+    slr.eagerness = config.SIGN_SPEAK_EAGERNESS ?? "eager";
     betas.push("slr-continuous");
   }
   if (mode !== "C") {

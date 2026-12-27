@@ -31,6 +31,9 @@ export class RealtimeSession {
   private maxTimer?: ReturnType<typeof setTimeout>;
   private idleTimer?: ReturnType<typeof setTimeout>;
   private closed = false;
+  private finishing = false;
+  /** IRIS holds text it has not locked yet (a delta with a segment that is not final). */
+  private pending = false;
   private readonly onPageHide = () => {
     if (this.closed) return;
     this.closed = true;
@@ -84,6 +87,31 @@ export class RealtimeSession {
     this.send({ type });
   }
 
+  /**
+   * Ends the call without losing the last words: if IRIS still holds unlocked text, asks it
+   * to finish (slr.stop) and waits for slr.transcript.done, at most `waitMs`, then hangs up.
+   * Real test (Dec 27): a fluent signer can have 10–20 s of signing still unlocked.
+   */
+  async finish(reason: HangUpReason = "user", waitMs = 4000): Promise<void> {
+    if (this.closed || this.finishing) return;
+    if (!this.transport || !this.pending) return this.hangUp(reason);
+    this.finishing = true;
+    await new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        off();
+        resolve();
+      };
+      const timer = setTimeout(done, waitMs);
+      const off = this.subscribe(({ dir, event }) => {
+        if (dir === "in" && (event.type === "slr.transcript.done" || event.type === "error")) done();
+        if (event.type === "local.closed") done();
+      });
+      this.send({ type: "slr.stop" });
+    });
+    await this.hangUp(reason);
+  }
+
   async hangUp(reason: HangUpReason = "user"): Promise<void> {
     if (this.closed) return;
     this.closed = true;
@@ -112,6 +140,11 @@ export class RealtimeSession {
   private receive(event: RawEvent): void {
     if (this.closed) return;
     this.log("in", event);
+    if (event.type === "slr.transcript.delta") {
+      const segments = (event.segments as { status?: string }[] | undefined) ?? [];
+      this.pending = segments.length ? segments.some((s) => s.status !== "final") : Boolean(String(event.text ?? "").trim());
+    }
+    if (event.type === "slr.transcript.done") this.pending = false;
     if (event.type === "session.admitted") this.startTimers();
     if (ACTIVITY_EVENTS.has(event.type)) this.resetIdleTimer();
     if (event.type === "sign_activity_detection.activity" && event.state === "signing") {
@@ -124,7 +157,7 @@ export class RealtimeSession {
   private startTimers(): void {
     if (!this.limits) return;
     this.maxTimer = setTimeout(
-      () => void this.hangUp("max_session"),
+      () => void this.finish("max_session"),
       this.limits.maxSessionSeconds * 1000,
     );
     this.resetIdleTimer();

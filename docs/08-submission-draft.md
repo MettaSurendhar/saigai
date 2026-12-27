@@ -59,7 +59,11 @@ talk", and join as audience from a phone or a second tab. Two-tab test instructi
   ASR is cased and punctuated, but a short pause ends an item with a full stop mid-sentence.
 - An ASR example for "questions from a second participant" (one asker at a time, two live
   sessions) would help; we found the session limit by reading the docs carefully.
-- [Add recognition accuracy on names once the ASL clip test is done.]
+- Real signing (two openly licensed ASL videos): coherent, on-topic sentences for one signer,
+  the gist and key phrases for the other. Continuous mode locks phrases in large chunks; with the
+  default `balanced` eagerness, fluent signing produced almost no locked text for 35 s, so we use
+  `eager`. It was not obvious that `slr.transcript.done` only follows `slr.stop` (no
+  `slr.started` with sign activity detection), which is easy to miss when hanging up.
 
 ---
 
@@ -69,7 +73,5 @@ Done: real-mode tests of recognition sessions, voice, questions and limits; depl
 https://seigai.onrender.com on Render's free plan with a Neon Postgres (talks and usage survive
 restarts) and Groq AI fixes; an UptimeRobot monitor visits it every 5 minutes so it never sleeps.
 
-1. **Real recognition test** with a consented ASL clip through OBS Virtual Camera
-   (`docs/09` Step 3, about 3 minutes of quota). Add the accuracy notes above.
-2. **Demo video** (≤ 3 min, consenting people only, no copyrighted music): script in `docs/07`.
-3. **Submit by Dec 31 afternoon ET**, after checking every link in a private window.
+1. **Demo video** (≤ 3 min, consenting people only, no copyrighted music): script in `docs/07`.
+2. **Submit by Dec 31 afternoon ET**, after checking every link in a private window.

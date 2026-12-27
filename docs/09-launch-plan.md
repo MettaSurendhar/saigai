@@ -7,7 +7,8 @@ Quota: about 100 Sign-Speak minutes in total. Budget below keeps a 30-minute res
 https://github.com/MettaSurendhar/seigai and the site is live at https://seigai.onrender.com
 (free plan, Neon Postgres, Groq AI fixes; an UptimeRobot monitor visits `/api/health` every
 5 minutes so it never sleeps; a GitHub schedule was tried first but ran only every 3–7 hours). Real-mode tests of sessions, voice, questions and limits passed. Left:
-the ASL clip recognition test (Step 3), the demo video and the submission.
+the demo video and the submission. The recognition test (Step 3) was done on Dec 27 with two
+openly licensed ASL videos; results are in `docs/03`.
 
 ## Step 1 — Put the code on GitHub (15 min)
 

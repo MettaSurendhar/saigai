@@ -69,7 +69,7 @@ describe("RealtimeSession", () => {
     expect(session.isClosed).toBe(true);
   });
 
-  it("hangs up at the session limit even while signing", async () => {
+  it("hangs up at the session limit even while signing, after a short wait for the last words", async () => {
     const { session, transport, emit, log } = setup();
     await session.connect();
     emit({ type: "session.admitted" });
@@ -77,6 +77,8 @@ describe("RealtimeSession", () => {
       await vi.advanceTimersByTimeAsync(30_000);
       emit({ type: "slr.transcript.delta", item_id: "i", text: "x", segments: [] });
     }
+    expect(transport.send.mock.calls.at(-1)?.[0]).toMatchObject({ type: "slr.stop" });
+    await vi.advanceTimersByTimeAsync(4000);
     expect(transport.close).toHaveBeenCalledOnce();
     expect(log.find((e) => e.event.type === "local.hangup")?.event.reason).toBe("max_session");
   });
@@ -107,5 +109,36 @@ describe("RealtimeSession", () => {
       expect.arrayContaining([{ type: "local.error", code: "camera_blocked", message: "Allow the camera" }]),
     );
     expect(transport.close).toHaveBeenCalledOnce();
+  });
+
+  it("finish() asks IRIS to lock unfinished words and waits for them before hanging up", async () => {
+    const { session, transport, emit, types } = setup();
+    await session.connect();
+    emit({ type: "session.admitted" });
+    emit({ type: "slr.transcript.delta", text: "we use kafka", segments: [{ id: "s1", status: "final", text: "we use" }, { id: "s2", status: "tentative", text: "kafka" }] });
+    const finished = session.finish("user");
+    expect(transport.send.mock.calls.at(-1)?.[0]).toMatchObject({ type: "slr.stop" });
+    expect(transport.close).not.toHaveBeenCalled();
+    emit({ type: "slr.transcript.done", text: "we use Kafka", segments: [] });
+    await finished;
+    expect(transport.close).toHaveBeenCalledTimes(1);
+    expect(types().slice(-3)).toEqual(["in:slr.transcript.done", "local:local.hangup", "local:local.closed"]);
+  });
+
+  it("finish() hangs up at once when nothing is pending, and gives up waiting after the limit", async () => {
+    const quiet = setup();
+    await quiet.session.connect();
+    quiet.emit({ type: "slr.transcript.delta", text: "done", segments: [{ id: "s1", status: "final", text: "done" }] });
+    await quiet.session.finish("user");
+    expect(quiet.transport.send).not.toHaveBeenCalled();
+    expect(quiet.transport.close).toHaveBeenCalledTimes(1);
+
+    const slow = setup();
+    await slow.session.connect();
+    slow.emit({ type: "slr.transcript.delta", text: "still signing", segments: [{ id: "s1", status: "tentative", text: "still signing" }] });
+    const finished = slow.session.finish("user", 4000);
+    await vi.advanceTimersByTimeAsync(4000);
+    await finished;
+    expect(slow.transport.close).toHaveBeenCalledTimes(1);
   });
 });
