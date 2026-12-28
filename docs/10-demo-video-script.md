@@ -3,9 +3,12 @@
 Narrated by you. Whiteboard scenes are drawn to your timing; app scenes are real footage from the
 live site in real mode, with an openly licensed ASL video as the presenter's camera.
 
+Whenever something is drawn, the camera moves in on a real hand with a marker, then pulls back to show the
+whole picture.
+
 **How to read it.** Only the lines under "Say" are spoken. Read calmly, a little slower than you
 talk; leave a 2-second pause between scenes. Saigai is said "sai-gai" (சைகை, sign).
-Total speech: about 390 words, about 2 minutes 45 seconds with the Saigai voice gap.
+Total speech: about 390 words, about 2 minutes 48 seconds with the Saigai voice gap.
 
 ---
 
@@ -48,8 +51,8 @@ book, and costly · No way to check
 
 ## 3. What Saigai does (0:39–0:55) — whiteboard, four steps
 
-**Picture:** a flow drawn left to right: hands signing → camera → "Saigai" (fixing a word) → a
-speaker with sound waves → a phone with captions, and an arrow back with a question mark.
+**Picture:** the Saigai logo, then a flow drawn left to right: hands signing → IRIS on a laptop → Saigai fixing a
+word → a speaker → a phone with a question, and an arrow back to the presenter.
 
 **Say:**
 > So I built Saigai.
@@ -79,30 +82,31 @@ added the missing "It" (underlined).
 
 ---
 
-## 5. Live (1:24–1:57) — real app footage, one screen at a time
+## 5. Live (1:24–1:59) — drawn stage and crowd around real app footage
 
-**Picture:** the room code, then a phone joining. Then only the presenter's screen, while he signs and
-the English appears beside him. Then only the phone, with the same words. Hold is not shown.
+**Picture:** a stage with the presenter, a laptop on the podium and a crowd holding phones. The camera goes
+to the presenter's laptop (room code), across to the crowd (a phone joining), back to the stage (he signs and
+the English appears), and to the crowd again (they listen and read the same words).
 
-**Say (1:24–1:38, before the first line is spoken):**
+**Say (1:24–1:40, before the first line is spoken):**
 > Then go live.
 > Your audience scans a code and listens on their own phones, or through the room's speakers.
 > As you sign, every line appears on your screen before it is spoken.
 
-**Stop talking from 1:38 to 1:57.** Saigai's own voice says "What is Deaf culture?" at 1:39 and
-"It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:51.
-Between them (1:41–1:50) you may say one short line:
+**Stop talking from 1:40 to 1:59.** Saigai's own voice says "What is Deaf culture?" at 1:41 and
+"It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:53.
+Between them (1:43–1:52) you may say one short line:
 > If a line is wrong, drop it before anyone hears it.
 
-**On screen:** "On stage: the presenter signs", then "They hear the voice and read every word."
+**On screen:** "The presenter signs, on stage", "Saigai speaks each line", then "They hear the voice and read every word."
 
 ---
 
-## 6. Questions (1:57–2:17) — real app footage
+## 6. Questions (1:59–2:19) — drawn stage and crowd around real app footage
 
-**Picture:** the phone: raise hand, then the spoken question appears word by word. Then the
-presenter's screen, with the question as text. Nobody signs while the question is asked.
-The asker's voice is heard from 2:03 to 2:08, so speak before and after it.
+**Picture:** in the crowd, someone raises a hand on the phone and the spoken question appears word by word.
+Then the stage again, with the question as text on the presenter's laptop. Nobody signs while the question is asked.
+The asker's voice is heard from 2:03 to 2:09, so speak before and after it.
 
 **Say:**
 > And when the audience has a question,
@@ -110,11 +114,11 @@ The asker's voice is heard from 2:03 to 2:08, so speak before and after it.
 > The question appears on the presenter's screen as live captions —
 > so the conversation flows both ways.
 
-**On screen:** "Raise a hand, and just ask.", then "On stage: the presenter reads the question"
+**On screen:** "Raise a hand, and just ask.", then "The question arrives as text"
 
 ---
 
-## 7. Impact (2:17–2:35) — whiteboard
+## 7. Impact (2:19–2:37) — whiteboard
 
 **Picture:** four people drawn in frames: a student with a backpack, a teacher at a board, an engineer
 with a laptop, a speaker at a podium.
@@ -129,22 +133,24 @@ with a laptop, a speaker at a podium.
 
 ---
 
-## 8. Close (2:35–2:45) — whiteboard and logo
+## 8. Close (2:37–2:48) — whiteboard and logo
 
-**Picture:** the hand writes சை, it becomes the fist logo, and the link is written underneath.
+**Picture:** the hand cuts சை into the purple fist to make the Saigai logo, writes the name and link, and a QR code
+appears.
 
 **Say:**
 > Saigai is live now, and free to try.
 > Open saigai.onrender.com — and let your signing speak for itself.
 
-**On screen:** "saigai.onrender.com · Built with Sign-Speak IRIS 5"
+**On screen:** "saigai.onrender.com · Scan to try it (QR code) · Built with Sign-Speak IRIS 5"
 
 ---
 
-## End card (2:45–2:49, silent)
+## End card (2:48–2:52, silent)
 
 ASL footage: Tyler Hetu, "Deaf culture intro", CC BY 3.0, via Wikimedia Commons.
 Illustrated people: Open Peeps by Pablo Stanley, CC0.
+Hand photo: Kelly Sikkema, "Design work", CC0, via Wikimedia Commons.
 Music: [track, artist, source and license; add it to the end card once chosen].
 Code: github.com/MettaSurendhar/saigai
 
