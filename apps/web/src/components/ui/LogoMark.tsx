@@ -6,7 +6,7 @@ const SA = "M68.5 34Q68.5 10 80 10 91.5 10 91.5 26V88Q91.5 104.5 75 104.5H26A15 
 const TOP = "M80 10H95Q108 10 108 23V37";
 const BODY = "M20 22L42 12H62L84 12H108V58H98L92 98H18V78L16 60z";
 
-/** The Seigai mark. Decorative: always shown beside the name or a page title. Use it at 32 px or larger; the favicon has a simpler cut. `draw` writes the letters once. */
+/** The Seigai mark. Decorative: always shown beside the name or a page title. Use it at 32 px or larger; the favicon has a simpler cut. `draw` writes the letters in a loop (styles/home.css). */
 export function LogoMark({ size = 44, className = "text-plum-9 dark:text-plum-11", draw = false }: { size?: number; className?: string; draw?: boolean }) {
   const id = useId();
   return (
@@ -14,7 +14,7 @@ export function LogoMark({ size = 44, className = "text-plum-9 dark:text-plum-11
       <mask id={id} maskUnits="userSpaceOnUse" x="-20" y="-20" width="170" height="160">
         <rect x="-20" y="-20" width="170" height="160" fill="#fff" />
         {[AI, SA, TOP].map((d, i) => (
-          <path key={d} d={d} stroke="#000" strokeWidth="7" pathLength={draw ? 1 : undefined} className={draw ? "draw" : undefined} style={draw ? { animationDelay: `${0.5 + i * 0.7}s` } : undefined} />
+          <path key={d} d={d} stroke="#000" strokeWidth="7" pathLength={draw ? 1 : undefined} className={draw ? `draw draw-${i + 1}` : undefined} />
         ))}
       </mask>
       <g mask={`url(#${id})`} stroke="currentColor" strokeWidth="25">

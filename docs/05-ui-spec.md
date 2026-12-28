@@ -11,10 +11,11 @@
 - **Logo**: the joined Tamil syllable சை carved into a closed fist, the ASL handshape for S
   (`LogoMark.tsx`, 32 px and up). The favicon (`public/favicon.svg`) keeps the same outline with only
   the knuckles and thumb, so it stays clear at 16 px.
-- **Home**: a flat plum hero with the logo at its centre (it writes சை once on load; still with reduced
-  motion), an example line before and after a fix, then Try the demo talk, New talk and a room code
-  box for the audience. Your talks and How it works follow. Headings on this page and the name
-  "Seigai" use Baloo Thambi 2, which covers Latin and Tamil.
+- **Home**: centred on a pale dotted ground (`styles/home.css`): the promise, a round button into the
+  demo talk, a three-step How it works card, New talk, a room code box, then talks in two columns.
+  The button loops between the logo and the real ASL S handshape. The loop and the steps share one
+  pause button and stay still with reduced motion. This page and the name "Seigai" use Anek Tamil;
+  the rest of the app and all captions keep Atkinson Hyperlegible Next.
 - **Theme**: light or dark per device (sun/moon in every top bar; in Settings on phones), applied
   before first paint.
 - **Layouts**: Live = camera and composer | transcript and questions rail (stacks on phones);

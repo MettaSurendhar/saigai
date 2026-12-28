@@ -1,0 +1,81 @@
+/* Home page: pale dotted ground, wide type, one glowing round button, slim pills. */
+.brand-name { font-family: var(--font-display, "Anek Tamil Variable"); font-size: 23px; line-height: 1; font-weight: 750; font-stretch: 118%; letter-spacing: -0.03em; }
+
+.home {
+  --ground: #f8f2fd; --dot: #d3bde6; --solid: #2a1640; --solid-text: #fff; --soft: #eee0fa;
+  background: radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--ground);
+  font-family: "Anek Tamil Variable", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  font-stretch: 104%; font-size: 16px; line-height: 1.55;
+}
+[data-mode="dark"] .home { --ground: #130c1a; --dot: #392749; --solid: #f3e9fb; --solid-text: #2a1640; --soft: #35214a; }
+.home > header { background: color-mix(in srgb, var(--ground) 92%, transparent); border-color: var(--line); }
+
+.home .btn { height: 44px; border-radius: 999px; padding-inline: 16px; font-size: 15px; font-weight: 650; box-shadow: none; }
+.home .btn-icon { padding: 0; }
+.home .btn-primary { background: var(--solid); color: var(--solid-text); border-color: transparent; }
+.home .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--solid) 86%, #8145b5); }
+.home .input { height: 44px; border-radius: 999px; padding-inline: 18px; }
+.home .card { border-radius: 24px; }
+
+.home-line { font-size: 15px; font-weight: 650; color: var(--muted); }
+.home-title { font-size: clamp(42px, 5.6vw, 80px); line-height: 1; font-weight: 780; font-stretch: 120%; letter-spacing: -0.035em; text-wrap: balance; }
+.home-title em { font-style: normal; background: linear-gradient(120deg, #9a4fd6, #5b2a8a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.2em; }
+[data-mode="dark"] .home-title em { background-image: linear-gradient(120deg, #dcbcf7, #b07be0); }
+.home-h2 { font-size: 24px; font-weight: 700; font-stretch: 110%; letter-spacing: -0.02em; }
+
+.orb { display: inline-grid; justify-items: center; border-radius: 28px; color: var(--heading); }
+.orb-ball {
+  display: grid; place-items: center; width: 168px; height: 168px; margin: 32px; border-radius: 50%;
+  background: linear-gradient(150deg, #a765e0, #6a2fa0);
+  box-shadow: 0 0 0 15px rgba(141, 76, 196, 0.3), 0 0 0 32px rgba(141, 76, 196, 0.12), 0 22px 44px -6px rgba(106, 47, 160, 0.5);
+  transition: transform 0.2s;
+}
+.orb:hover .orb-ball { transform: scale(1.03); }
+.orb-label { font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+.mark-swap { position: relative; display: grid; place-items: center; width: 116px; height: 116px; }
+.mark-swap > * { grid-area: 1 / 1; }
+.mark-hand { height: 114px; opacity: 0; }
+/* One 9 s loop: write the letters, hold the logo, turn into the hand, hold, turn back. */
+.is-playing .mark-logo { animation: mark-logo 9s ease-in-out infinite; }
+.is-playing .mark-hand { animation: mark-hand 9s ease-in-out infinite; }
+.draw { stroke-dasharray: 1.02; animation: 9s ease-in-out infinite; }
+.draw-1 { animation-name: draw-1; } .draw-2 { animation-name: draw-2; } .draw-3 { animation-name: draw-3; }
+@keyframes mark-logo { 0%, 50% { opacity: 1; transform: none; } 57%, 93% { opacity: 0; transform: scale(0.86); } 100% { opacity: 1; transform: none; } }
+@keyframes mark-hand { 0%, 50% { opacity: 0; transform: scale(0.86) rotate(-6deg); } 57% { opacity: 1; transform: none; } 66% { transform: scale(1.05); } 72%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.86); } }
+@keyframes draw-1 { 0% { stroke-dashoffset: 1.02; } 11%, 100% { stroke-dashoffset: 0; } }
+@keyframes draw-2 { 0%, 9% { stroke-dashoffset: 1.02; } 22%, 100% { stroke-dashoffset: 0; } }
+@keyframes draw-3 { 0%, 20% { stroke-dashoffset: 1.02; } 25%, 100% { stroke-dashoffset: 0; } }
+
+.steps-card { width: min(600px, 100%); margin: 26px auto 0; padding: 16px 18px 20px; text-align: left; }
+.step { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 8px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.step b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; background: var(--soft); }
+.step[aria-pressed="true"] { background: var(--soft); color: var(--p11); }
+.step[aria-pressed="true"] b { background: linear-gradient(150deg, #a765e0, #6a2fa0); color: #fff; }
+.step-body { margin-top: 14px; min-height: 112px; padding: 14px 16px; border-radius: 18px; background: var(--soft); }
+.step-body p:first-child { font-size: 14px; font-weight: 700; color: var(--p11); }
+.step-body p + p { margin-top: 2px; font-size: 20px; line-height: 1.45; color: var(--heading); }
+.step-body u { font-weight: 700; text-decoration: underline dotted 2px; text-underline-offset: 5px; }
+
+@media (max-width: 480px) {
+  .steps-card { padding: 12px 12px 14px; }
+  .step { gap: 5px; padding: 0 8px 0 5px; font-size: 14px; }
+  .step b { width: 21px; height: 21px; }
+  .steps-card .btn-icon { width: 36px; }
+}
+
+.join { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--strong); }
+.join:focus-within { outline: 2px solid var(--p8); outline-offset: 2px; }
+.join input { width: 116px; padding-left: 15px; background: transparent; outline: none; font-weight: 650; color: var(--text); }
+.join input::placeholder { color: var(--muted); font-weight: 400; }
+.join .btn { height: 38px; }
+
+.talk-avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--soft); font-size: 17px; font-weight: 750; color: var(--heading); }
+.talk-dots { display: flex; align-items: center; }
+.talk-dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--p8); }
+.talk-dots i + i { margin-left: 18px; position: relative; }
+.talk-dots i + i::before { content: ""; position: absolute; right: 12px; top: 2px; width: 10px; height: 2px; background: var(--p7); }
+.talk-dots .on { background: var(--p9); border-color: var(--p9); }
+.new-tile { display: grid; place-items: stretch; min-height: 150px; }
+.home .new-tile-btn { height: 100%; width: 100%; border-radius: 24px; border: 1.5px dashed var(--p8); background: transparent; color: var(--p11); font-size: 17px; }
+.new-tile form { align-content: center; }

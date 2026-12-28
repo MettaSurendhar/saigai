@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PresentationSummary } from "@signstage/shared";
 import { Hero } from "../components/home/Hero";
-import { HowItWorks } from "../components/home/HowItWorks";
+import { NewPresentation } from "../components/NewPresentation";
 import { PresentationCard } from "../components/PresentationCard";
 import { PrivacyNote } from "../components/PrivacyNote";
 import { ConfirmDialog } from "../components/talks/ConfirmDialog";
@@ -55,7 +55,7 @@ export function Home() {
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="home min-h-dvh">
       <AppBar>
         <SessionBadges />
         {team && <Link to="/usage" className="btn btn-ghost">Usage</Link>}
@@ -68,10 +68,13 @@ export function Home() {
       </AppBar>
       <main id="main">
         <Hero demoId={(talks?.find((t) => t.title === "Demo talk") ?? talks?.[0])?.id} />
-        <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-[1176px] px-4 pt-12 pb-16 sm:px-6">
           <PrivacyNote />
           <section aria-labelledby="talks-title">
-            <h2 id="talks-title" className="mb-4 font-display text-4xl font-bold">Your talks</h2>
+            <div className="mb-3 flex items-baseline justify-between gap-4">
+              <h2 id="talks-title" className="home-h2">Your talks</h2>
+              {talks && <span className="text-sm text-muted">{talks.length === 1 ? "1 talk" : `${talks.length} talks`}, saved for this browser</span>}
+            </div>
             {error ? (
               <div role="alert" className="card flex flex-wrap items-center gap-3 p-4">
                 <Icon name="alert" className="text-danger" /><span className="font-semibold">{error}</span>
@@ -79,15 +82,13 @@ export function Home() {
               </div>
             ) : !talks ? (
               <p role="status" className="text-muted">Loading talks…</p>
-            ) : talks.length === 0 ? (
-              <p className="card p-8 text-center text-muted">No talks yet. Create one with New talk, then add your slides.</p>
             ) : (
-              <ul className="grid gap-4">
+              <ul className="grid gap-4 md:grid-cols-2">
                 {talks.map((t) => <PresentationCard key={t.id} talk={t} onDelete={setDeleting} />)}
+                <li className="new-tile"><NewPresentation className="new-tile-btn" /></li>
               </ul>
             )}
           </section>
-          <HowItWorks />
         </div>
       </main>
       {deleting && (
