@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import { previewAt, questionAt, shotAt, speakingAt, spokenAt, videoAt } from "../../lib/demo/script";
+import { ASK, previewAt, questionAt, shotAt, speakingAt, spokenAt, videoAt } from "../../lib/demo/script";
 import { Icon, type IconName } from "../ui/Icon";
 import { DemoCamera } from "./DemoCamera";
 import { PhoneView } from "./PhoneView";
@@ -31,6 +31,20 @@ function LiveText({ t }: { t: number }) {
   );
 }
 
+/** The three things that happen when someone asks; the current one stands out. Wide screens only. */
+function AskSteps({ t }: { t: number }) {
+  const now = t < ASK.listen ? 0 : t < ASK.sent ? 1 : 2;
+  return (
+    <ol className="demo-aside grid gap-6 text-[28px] leading-tight">
+      {["Tap Raise hand", "Ask out loud", "The presenter gets it as text"].map((step, i) => (
+        <li key={step} className={`flex items-center gap-4 ${i === now ? "font-bold text-heading" : "text-muted"}`}>
+          <span className={`grid size-11 shrink-0 place-items-center rounded-full text-xl font-bold ${i === now ? "bg-plum-9 text-white" : "bg-plum-3 text-plum-11"}`}>{i + 1}</span>{step}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** One screen at a time: the presenter signs, the audience follows, someone asks, the presenter reads. */
 export function LiveScene({ t, video }: { t: number; video: RefObject<HTMLVideoElement | null> }) {
   const shot = shotAt(t);
@@ -54,13 +68,11 @@ export function LiveScene({ t, video }: { t: number; video: RefObject<HTMLVideoE
       </View>
     );
   }
-  const asking = shot === "asking";
   return (
-    <View key={shot} icon="users" name={asking ? "In the audience: Priya asks" : "In the audience: everyone follows"}>
-      <div className="demo-crowd">
-        <PhoneView t={t} />
-        <PhoneView t={t} asker={asking} />
-        <PhoneView t={t} />
+    <View key={shot} icon="users" name={shot === "asking" ? "In the audience: a question" : "In the audience"}>
+      <div className="demo-audience">
+        {shot === "asking" ? <AskSteps t={t} /> : <p className="demo-aside text-[34px] leading-tight font-bold text-heading">The voice fills the room, and every phone shows the words.</p>}
+        <PhoneView t={t} asker={shot === "asking"} />
       </div>
     </View>
   );

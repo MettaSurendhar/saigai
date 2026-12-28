@@ -23,7 +23,7 @@
 - **Watch the demo** (`/demo`): a 72 s walk through Prepare, Rehearse, Share, Present and Answer that
   plays by itself in the browser, with no server and no Sign-Speak minutes. Present and Answer show one screen at
   a time, with a heading that says whose it is: the presenter signs, English appears and is spoken; the
-  audience follows on their phones; someone asks (no signing or voice then); the presenter reads it.
+  audience follows on a phone (one, drawn as a real phone); someone asks (no signing or voice then); the presenter reads it.
   Everything on screen is worked out from one clock (`lib/demo/script.ts`), so it can pause and jump to a step. The camera
   shows Tyler Hetu's "Deaf culture intro" (CC BY 3.0, trimmed, credited on screen); lines and voice
   come from recorded IRIS 5 runs, shortened. Everything spoken is also captioned. Checked at 360x640,
