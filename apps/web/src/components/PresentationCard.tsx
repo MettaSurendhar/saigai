@@ -7,10 +7,10 @@ const edited = (iso: string) => {
   return today ? `today, ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : d.toLocaleDateString([], { month: "short", day: "numeric" });
 };
 
-/** One talk on the home page: how far along it is, and what to do next. */
+/** One talk on the home page: how prepared it is. Every talk can go live, rehearsed or not. */
 export function PresentationCard({ talk, onDelete }: { talk: PresentationSummary; onDelete: (talk: PresentationSummary) => void }) {
   const { title, slideCount, dictionarySize, updatedAt } = talk;
-  const next = slideCount === 0 ? "Next: add slides" : dictionarySize === 0 ? "Next: rehearse" : "Ready to go live";
+  const next = slideCount === 0 ? "No slides yet" : dictionarySize === 0 ? "Not rehearsed" : "Rehearsed";
   return (
     <li className="card talk">
       <div>

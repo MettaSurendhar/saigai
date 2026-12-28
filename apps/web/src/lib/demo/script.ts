@@ -1,32 +1,33 @@
-import type { Line, LineChange, Question } from "@signstage/shared";
+import type { LineChange } from "@signstage/shared";
 import type { Caption } from "../useAudienceRoom";
 
 /** The demo is one clock. Everything on screen is worked out from the time (ms), so it can pause and jump. */
 export const TITLE = "Deaf culture: an introduction";
 export const ROOM = "BDJW";
-export const DEMO_MS = 71_000;
+export const DEMO_MS = 72_000;
 
 export const STEPS = [
   { name: "Prepare", at: 0 },
   { name: "Rehearse", at: 8_000 },
   { name: "Share", at: 25_500 },
   { name: "Present", at: 34_000 },
-  { name: "Answer", at: 57_500 },
+  { name: "Answer", at: 52_500 },
 ] as const;
 export type StepName = (typeof STEPS)[number]["name"];
 
 const NARRATION: [number, string][] = [
   [0, "Add your slides. Seigai reads the names and terms on them."],
-  [8_000, "Rehearse a slide. IRIS 5 turns the signing into English."],
+  [8_000, "Want to practise first? Sign a slide and see what IRIS 5 writes."],
   [18_500, "IRIS wrote “deaf”. Your slides say “Deaf”, so Seigai fixes it."],
   [22_500, "A name still wrong? Correct it once and Seigai remembers."],
-  [25_500, "Go live. People join on their phones with a room code."],
-  [34_000, "Sign to the camera. The English builds up as you go."],
-  [41_500, "Each line is spoken to the room and captioned on every phone."],
-  [50_000, "Hold the voice any time. New lines wait for you."],
-  [54_000, "Resume, and the waiting line is spoken."],
-  [57_500, "Someone in the audience asks out loud, on their phone."],
-  [64_500, "You read the question as they speak, then answer in ASL."],
+  [25_500, "Go live, with or without rehearsing. People join on their phones."],
+  [34_000, "The presenter signs on stage. Seigai watches through the camera."],
+  [38_000, "Seigai turns the signing into English, live."],
+  [41_500, "Then it says each line out loud. This is the voice the room hears."],
+  [46_000, "Everyone also reads the same words on their own phone."],
+  [52_500, "Now someone has a question. They tap Raise hand and speak."],
+  [62_000, "The presenter reads the question on their screen."],
+  [66_500, "They answer in ASL, and Seigai speaks it to the room again."],
 ];
 
 /** The newest entry at or before t. */
@@ -61,56 +62,45 @@ export const SHARE = { open: 26_000, typing: 28_000, joined: 31_500 };
 export const shareAt = (t: number) => ({
   code: ROOM.slice(0, Math.max(0, Math.min(4, Math.floor((t - SHARE.typing) / 450)))),
   joined: t >= SHARE.joined,
+  people: Math.max(0, Math.min(24, 1 + Math.floor((t - SHARE.joined) / 70))),
 });
 
-// ---- Present
-export const HOLD = { from: 50_000, to: 54_000 };
-type Cue = { id: string; text: string; ready: number; speak: number; end: number };
+// ---- Present: the presenter's screen first, then the same moment from the audience.
+type Cue = { id: string; text: string; speak: number; end: number };
 export const CUES: Cue[] = [
-  { id: "a", text: "Deaf", ready: 40_300, speak: 41_500, end: 42_200 },
-  { id: "b", text: "culture includes beliefs, values, traditions, heritage, and shared experiences.", ready: 42_000, speak: 43_200, end: 48_200 },
-  { id: "c", text: "The word “Deaf”", ready: 50_600, speak: 54_600, end: 55_600 },
+  { id: "a", text: "Deaf", speak: 41_500, end: 42_200 },
+  { id: "b", text: "culture includes beliefs, values, traditions, heritage, and shared experiences.", speak: 43_000, end: 48_000 },
 ];
 const PREVIEW: [number, string][] = [
-  [36_500, "Deaf culture,"],
+  [36_000, "Deaf culture,"],
   [38_000, "Deaf culture, beliefs, and values."],
-  [40_300, ""],
-  [48_400, "The term “Deaf”"],
-  [50_600, ""],
+  [41_500, ""],
 ];
-const CLOCK_START = new Date(2026, 11, 28, 10, 0, 0).getTime();
-export const isHeld = (t: number) => t >= HOLD.from && t < HOLD.to;
-
-export function linesAt(t: number): Line[] {
-  return CUES.filter((c) => t >= c.ready).map((c) => ({
-    id: c.id, rawText: c.text, text: c.text, changes: [], slideIndex: 0, createdAt: CLOCK_START + c.ready,
-    status: t >= c.end ? "spoken" : t >= c.speak ? "speaking" : isHeld(t) ? "held" : "pending",
-  }));
-}
 export const previewAt = (t: number) => latest(PREVIEW, t) ?? "";
-export const captionsAt = (t: number) => CUES.filter((c) => t >= c.speak).map((c) => ({ lineId: c.id, text: c.text }) as Caption);
+export const spokenAt = (t: number) => CUES.filter((c) => t >= c.speak);
+export const captionsAt = (t: number) => spokenAt(t).map((c) => ({ lineId: c.id, text: c.text }) as Caption);
 export const speakingAt = (t: number) => CUES.find((c) => t >= c.speak && t < c.end)?.id;
 
-// ---- Answer
-export const ASK = { raise: 58_500, listen: 59_500, sent: 64_500 };
+// ---- Answer: no signing and no voice while the audience asks.
+export const ASK = { raise: 54_500, listen: 55_200, sent: 61_300 };
 const QUESTION = "How can hearing parents start learning sign language with their child?";
-export function questionAt(t: number): Question | undefined {
+export function questionAt(t: number): { text: string; sent: boolean } | undefined {
   if (t < ASK.listen) return undefined;
-  const text = QUESTION.split(" ").slice(0, Math.max(0, Math.floor((t - ASK.listen - 400) / 380))).join(" ");
-  return { id: "q", askerName: "Priya", text, final: t >= ASK.sent, tags: [], answered: false, createdAt: CLOCK_START + ASK.listen };
+  return { text: QUESTION.split(" ").slice(0, Math.max(0, Math.floor((t - ASK.listen - 600) / 430))).join(" "), sent: t >= ASK.sent };
 }
 
-/** On phones only one of the two screens fits below the camera: follow the action. */
-export const showsPhone = (t: number) => (t >= 43_800 && t < 48_300) || (t >= 57_500 && t < ASK.sent);
+/** Whose screen the viewer is looking at. */
+export type Shot = "presenting" | "watching" | "asking" | "reading";
+export const shotAt = (t: number): Shot => (t < 46_000 ? "presenting" : t < 52_500 ? "watching" : t < 62_000 ? "asking" : "reading");
 
 // ---- Media: where the video and the voice recording should be at time t (seconds), or undefined when not playing.
 export function videoAt(t: number): number | undefined {
   if (t >= TAKE.start && t < TAKE.result) return 34 + (Math.min(t, TAKE.stop) - TAKE.start) / 1000;
-  if (t >= 34_600) return 1 + (Math.min(t, 57_500) - 34_600) / 1000;
+  if (t >= 34_300 && t < 52_500) return 1 + (t - 34_300) / 1000;
   return undefined;
 }
-/** voice.mp3 holds three recorded lines, starting at 0, 2 and 9 seconds. */
-const VOICE_START: Record<string, number> = { a: 0, b: 2, c: 9 };
+/** voice.mp3 holds the recorded lines, starting at 0 and 2 seconds. */
+const VOICE_START: Record<string, number> = { a: 0, b: 2 };
 export function voiceAt(t: number): number | undefined {
   const cue = CUES.find((c) => t >= c.speak && t < c.end);
   return cue && (VOICE_START[cue.id] ?? 0) + (t - cue.speak) / 1000;

@@ -55,8 +55,8 @@ export function Demo() {
           <div className="absolute inset-0 grid place-items-center bg-bg/85 p-4 backdrop-blur-sm">
             <section aria-labelledby="demo-end" className="demo-end card grid w-full max-w-md justify-items-center gap-4 p-7 text-center">
               <h2 id="demo-end" className="text-2xl font-bold">Signed, spoken and answered</h2>
-              <p className="text-muted">Bring your own slides, or open the demo talk and try each step yourself.</p>
-              <Link to="/" className="btn btn-primary w-full">Go to your talks</Link>
+              <p className="text-muted">Your turn. Rehearse a talk first, or go live straight away.</p>
+              <Link to="/#start" className="btn btn-primary w-full">Start your own</Link>
               <button type="button" className="btn w-full" onClick={() => seek(0)}>Watch again</button>
             </section>
           </div>

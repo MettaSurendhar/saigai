@@ -1,7 +1,6 @@
 /* Watch the demo: the stage never scrolls the page; each scene fits between the top and bottom bars. */
-.demo-stage { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; padding: 12px; overflow: auto; }
+.demo-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%; padding: 12px; overflow: auto; }
 .demo-phone { overflow: hidden; width: 100%; max-width: 420px; margin-inline: auto; border: 6px solid var(--p7); border-radius: 30px; background: var(--bg); }
-.demo-rail > aside { height: 100%; max-height: none; }
 .demo-press { outline: 4px solid var(--p7); outline-offset: 3px; transform: scale(0.97); transition: transform 0.2s, outline-offset 0.2s; }
 .demo-in { animation: demo-in 0.35s ease-out; }
 .demo-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--p9); }
@@ -11,9 +10,9 @@
 @media (max-height: 760px) and (max-width: 63.99rem) {
   .demo-prepare ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .demo-phone .join-mark, .demo-take:has(+ .correcting) { display: none; }
+  .demo-line { font-size: 18px; }
   .demo-tall { aspect-ratio: 16 / 9; }
   .demo-result.correcting > :first-child { display: none; }
-  .demo-rail > aside > :first-child, .demo-rail [role="tabpanel"] > p, .demo-rail [role="status"] button { display: none; }
   .demo-phone ol { font-size: 18px !important; }
   .demo-phone.asking > :nth-child(2) { display: none; }
   .demo-phone.asking > :last-child { flex: 1; align-content: center; border: 0; }
@@ -25,6 +24,10 @@
   .demo-two > :first-child:not(.card) { max-width: calc((100dvh - 172px) * 16 / 9); }
   .demo-two > .max-lg\:hidden + div:last-child:not(.demo-phone) { grid-column: 1 / -1; }
   .demo-two > .demo-phone { height: 100%; }
+  .demo-two.demo-present > :first-child { max-width: calc((100dvh - 218px) * 16 / 9); }
+  .demo-present > .card { padding: 8px 14px; gap: 4px; }
+  .demo-question { font-size: 24px; }
+  .demo-crowd .demo-phone:not(.asking) > :last-child:not(.demo-join) { display: none; }
   .demo-end { padding: 14px 20px; gap: 8px; }
   .demo-end p { display: none; }
   .demo-status { top: auto; bottom: 12px; }
@@ -35,3 +38,9 @@
   .demo-bar > p { grid-column: 1 / -1; }
 }
 @media (min-width: 40rem) and (min-height: 501px) { .demo-stage { padding: 24px; } }
+/* Many people, many phones: the middle one is in full view, its neighbours run off the edges on a phone. */
+.demo-crowd { flex: 1; display: grid; grid-template: minmax(0, 1fr) / repeat(3, min(74vw, 320px)); gap: 14px; justify-content: center; align-items: center; min-height: 0; margin-inline: -12px; overflow: hidden; padding: 6px 0; }
+.demo-crowd > .demo-phone { height: 100%; max-height: 520px; }
+.demo-crowd > .demo-phone:not(:nth-child(2)) { height: 90%; opacity: 0.55; }
+@media (min-width: 40rem) and (min-height: 501px) { .demo-crowd { margin-inline: -24px; } }
+@media (min-width: 64rem) { .demo-crowd { gap: 32px; } }

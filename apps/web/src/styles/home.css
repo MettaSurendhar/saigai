@@ -29,7 +29,11 @@
   content: ""; position: absolute; left: 50%; top: 50%; width: 1500px; height: 1500px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(var(--ripple), 0.17) 0 168px, rgba(var(--ripple), 0.115) 168.5px 262px, rgba(var(--ripple), 0.07) 262.5px 390px, rgba(var(--ripple), 0.035) 390.5px 560px, rgba(var(--ripple), 0.014) 560.5px 749px, transparent 750px);
 }
-.hero-lead { position: relative; max-width: 33em; margin: 22px auto 0; font-size: 19px; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.hero-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin: 24px auto 0; font-size: 19px; font-weight: 500; color: var(--heading); }
+.hero-points li { display: flex; align-items: center; gap: 10px; }
+.hero-points svg { color: var(--p9); }
+[data-mode="dark"] .hero-points svg { color: var(--p11); }
+@media (max-width: 40rem) { .hero-points { display: grid; justify-content: center; gap: 8px; } }
 .hero > * + * { position: relative; z-index: 1; }
 @media (min-width: 40rem) {
   .hero { padding-top: 60px; }
@@ -47,6 +51,16 @@
 .join .btn { height: 46px; }
 
 .home-h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -0.04em; }
+
+.ways { margin-bottom: 56px; scroll-margin-top: 88px; }
+.ways ul { display: grid; gap: 16px; margin-top: 20px; }
+.ways li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 26px; border: 2px solid var(--line); border-radius: 28px; background: var(--surface); }
+.ways h3 { font-size: 23px; font-weight: 650; letter-spacing: -0.03em; }
+.ways p { margin-bottom: 14px; color: var(--muted); }
+.ways li > :last-child { margin-top: auto; }
+.home .ways form { width: 100%; padding: 0; border: 0; }
+@media (max-width: 40rem) { .ways li { padding: 20px 16px; } .ways li > .btn { width: 100%; } }
+@media (min-width: 46rem) { .ways ul { grid-template-columns: 1fr 1fr; } }
 
 .how { position: relative; padding: clamp(24px, 4vw, 48px); border-radius: 36px; background: var(--soft); }
 .how ol { display: grid; gap: 32px; margin-top: 24px; }

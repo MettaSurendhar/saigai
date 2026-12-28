@@ -12,16 +12,19 @@
   (`LogoMark.tsx`, 32 px and up). The favicon and the phone home-screen
   icon use the same fist with the drawn hand (ASL S) inside.
 - **Home**: "You sign. (logo) They hear." with soft ripples spreading from the logo
-  (`styles/home.css`), then Watch the demo, New talk, a room code box, How it works and talks in two
-  columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
+  (`styles/home.css`), three short points, Watch the demo, Start a talk and a room
+  code box. Next come two equal ways to start: Rehearse a talk, or Go live now (`WaysToStart.tsx`; a
+  talk needs no slides or rehearsal to go live), then How it works and talks in two columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
   real fist is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`). It plays like a GIF with no
   pause button (product decision); with reduced motion it is the plain logo. The Prepare picture
   spells K-A-F-K-A in ASL (public-domain drawings from Wikimedia Commons, `public/signs/`). This page
   and the name "Seigai" use Lexend; the rest of the app and all captions keep Atkinson Hyperlegible
   Next.
-- **Watch the demo** (`/demo`): a 71 s walk through Prepare, Rehearse, Share, Present and Answer that
-  plays by itself in the browser, with no server and no Sign-Speak minutes. Everything on screen is
-  worked out from one clock (`lib/demo/script.ts`), so it can pause and jump to a step. The camera
+- **Watch the demo** (`/demo`): a 72 s walk through Prepare, Rehearse, Share, Present and Answer that
+  plays by itself in the browser, with no server and no Sign-Speak minutes. Present and Answer show one screen at
+  a time, with a heading that says whose it is: the presenter signs, English appears and is spoken; the
+  audience follows on their phones; someone asks (no signing or voice then); the presenter reads it.
+  Everything on screen is worked out from one clock (`lib/demo/script.ts`), so it can pause and jump to a step. The camera
   shows Tyler Hetu's "Deaf culture intro" (CC BY 3.0, trimmed, credited on screen); lines and voice
   come from recorded IRIS 5 runs, shortened. Everything spoken is also captioned. Checked at 360x640,
   390x664, 390x844, 844x390 (sideways), 820x1180 and 1440x900.

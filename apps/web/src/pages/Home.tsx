@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { PresentationSummary } from "@signstage/shared";
 import { Hero } from "../components/home/Hero";
 import { HowItWorks } from "../components/home/HowItWorks";
+import { WaysToStart } from "../components/home/WaysToStart";
 import { NewPresentation } from "../components/NewPresentation";
 import { PresentationCard } from "../components/PresentationCard";
 import { PrivacyNote } from "../components/PrivacyNote";
@@ -71,6 +72,7 @@ export function Home() {
         <Hero />
         <div className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
           <PrivacyNote />
+          <WaysToStart />
           <HowItWorks />
           <section aria-labelledby="talks-title" className="mt-14">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { NewPresentation } from "../NewPresentation";
 import { Icon } from "../ui/Icon";
 import { AnimatedMark } from "./AnimatedMark";
 import { JoinRoom } from "./JoinRoom";
@@ -17,10 +16,14 @@ export function Hero() {
           <AnimatedMark className="hero-fist" />
         </div>
       </div>
-      <p className="hero-lead">Present in ASL. Seigai speaks your words to the room, live, and you stay in control of every line.</p>
+      <ul className="hero-points">
+        <li><Icon name="sign" />Present in ASL</li>
+        <li><Icon name="vol" />Spoken live to the room</li>
+        <li><Icon name="check" />You control every line</li>
+      </ul>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link to="/demo" className="btn btn-primary"><Icon name="play" />Watch the demo</Link>
-        <NewPresentation className="" />
+        <a href="#start" className="btn">Start a talk</a>
       </div>
       <JoinRoom />
     </section>

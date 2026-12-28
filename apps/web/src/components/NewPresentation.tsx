@@ -2,10 +2,12 @@ import { useId, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { ApiError } from "../lib/api";
 import { createPresentation } from "../lib/presentationApi";
-import { Icon } from "./ui/Icon";
+import { Icon, type IconName } from "./ui/Icon";
 
-/** "New talk" opens a small form; Create goes straight to Rehearse. */
-export function NewPresentation({ className = "btn-primary max-sm:w-full" }: { className?: string }) {
+type Props = { className?: string; then?: "rehearse" | "live"; label?: string; icon?: IconName };
+
+/** Opens a small form for the title, then goes to Rehearse or straight to the live page. */
+export function NewPresentation({ className = "btn-primary max-sm:w-full", then = "rehearse", label = "New talk", icon = "plus" }: Props) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
@@ -19,7 +21,7 @@ export function NewPresentation({ className = "btn-primary max-sm:w-full" }: { c
     setError("");
     try {
       const p = await createPresentation(title.trim());
-      navigate(`/p/${p.id}/rehearse`);
+      navigate(`/p/${p.id}/${then}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Not created. Try again.");
       setSaving(false);
@@ -29,7 +31,7 @@ export function NewPresentation({ className = "btn-primary max-sm:w-full" }: { c
   if (!open) {
     return (
       <button type="button" className={`btn ${className}`} onClick={() => setOpen(true)}>
-        <Icon name="plus" />New talk
+        <Icon name={icon} />{label}
       </button>
     );
   }
@@ -39,7 +41,7 @@ export function NewPresentation({ className = "btn-primary max-sm:w-full" }: { c
         <label htmlFor={titleId} className="sr-only">Talk title</label>
         <input id={titleId} autoFocus required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Talk title" className="input" />
       </div>
-      <button type="submit" className="btn btn-primary" disabled={saving || !title.trim()}>Create</button>
+      <button type="submit" className="btn btn-primary" disabled={saving || !title.trim()}>{then === "live" ? "Continue to live" : "Create"}</button>
       <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>Cancel</button>
       {error && <p role="alert" className="w-full font-semibold text-danger">{error}</p>}
     </form>
