@@ -71,9 +71,9 @@ export function Home() {
       <main id="main">
         <Hero />
         <div className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
+          <HowItWorks />
           <PrivacyNote />
           <WaysToStart />
-          <HowItWorks />
           <section aria-labelledby="talks-title" className="mt-14">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="talks-title" className="home-h2">Your talks</h2>

@@ -13,8 +13,9 @@
   icon use the same fist with the drawn hand (ASL S) inside.
 - **Home**: "You sign. (logo) They hear." with soft ripples spreading from the logo
   (`styles/home.css`), three short points, Watch the demo, Start a talk and a room
-  code box. Next come two equal ways to start: Rehearse a talk, or Go live now (`WaysToStart.tsx`; a
-  talk needs no slides or rehearsal to go live), then How it works and talks in two columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
+  code box. Then How it works (Prepare, Rehearse, Go live),
+  the privacy note, two equal ways to start: Rehearse a talk, or Go live now (`WaysToStart.tsx`; a
+  talk needs no slides or rehearsal to go live) and talks in two columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
   real fist is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`). It plays like a GIF with no
   pause button (product decision); with reduced motion it is the plain logo. The Prepare picture
   spells K-A-F-K-A in ASL (public-domain drawings from Wikimedia Commons, `public/signs/`). This page
