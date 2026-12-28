@@ -84,6 +84,7 @@ export function Live() {
       if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
       const k = keys.current;
       if (e.key === "h" || e.key === "H") k.room.setHold(!k.hold);
+      else if (e.key === "?") setSettings(true); // The settings sheet lists the shortcuts.
       else if (e.key === "ArrowRight") k.setSlide(k.slideIndex + 1);
       else if (e.key === "ArrowLeft") k.setSlide(k.slideIndex - 1);
       else if (e.key === "d" || e.key === "D") {

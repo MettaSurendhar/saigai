@@ -68,7 +68,8 @@ export function About() {
         <h2 className="text-2xl font-bold">Privacy</h2>
         <p>
           The presenter&apos;s camera video goes only to Sign-Speak for recognition; Saigai does not store video. An
-          audience member&apos;s voice is only used to caption their question and is not recorded or stored.
+          audience member&apos;s voice is only used to caption their question and is not recorded or stored. When the AI step that fixes names is on, the text of some lines, with your
+          terms and nearby slide text, is sent to Groq.
         </p>
         <p>
           There are no accounts. Each browser gets a random device id, so your talks stay separate from other people&apos;s.

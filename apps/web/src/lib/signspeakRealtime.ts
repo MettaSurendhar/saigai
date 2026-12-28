@@ -119,7 +119,7 @@ export class SignSpeakWebRtc implements Transport {
     // Sign-Speak reads audio from the first media section and video from the second.
     if (this.kind === "asr") {
       for (const track of this.stream.getAudioTracks()) pc.addTrack(track, this.stream);
-      // Unknown whether ASR needs a video section (docs/03 open question 3): send an empty one.
+      // The docs do not say whether ASR needs a video section, so send an empty one (docs/03).
       pc.addTransceiver("video", { direction: "inactive" });
     } else {
       pc.addTransceiver("audio", { direction: "sendonly" });

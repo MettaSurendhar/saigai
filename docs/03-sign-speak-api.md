@@ -1,8 +1,7 @@
-# 03 — Sign-Speak API reference (what we use)
+# 03: Sign-Speak integration
 
 Source: https://docs.sign-speak.com (index: https://docs.sign-speak.com/llms.txt), checked
-Dec 21–22, 2026. Base URL: `https://api.sign-speak.com/v1`. The API allows CORS from any origin.
-**Verify anything marked (verify) against the live docs before relying on it.**
+in December 2026. Base URL: `https://api.sign-speak.com/v1`. The API allows CORS from any origin.
 
 ## Authentication
 
@@ -32,8 +31,7 @@ Dec 21–22, 2026. Base URL: `https://api.sign-speak.com/v1`. The API allows COR
 POST /v1/realtime/client_secrets
 Authorization: Bearer $SIGN_SPEAK_API_KEY
 Content-Type: application/json
-Sign-Speak-Beta: slr-continuous          # only when using preview fields (verify header format
-                                          # for multiple beta values, e.g. comma-separated)
+Sign-Speak-Beta: slr-continuous, sign-activity-detection   # only with the preview fields
 
 {
   "session": {
@@ -42,7 +40,7 @@ Sign-Speak-Beta: slr-continuous          # only when using preview fields (verif
       "model": "iris.5.glance",
       "interim": { "model": "iris.5.glimpse", "rate_hz": 2 },
       "fps": 15,
-      "eagerness": "balanced",
+      "eagerness": "eager",
       "continuous": true,                                     // preview
       "sign_activity_detection": { "enabled": true, "autotrigger": true }   // preview
     }
@@ -51,9 +49,6 @@ Sign-Speak-Beta: slr-continuous          # only when using preview fields (verif
   "metadata": { "app": "signstage", "room": "ABCD" }
 }
 ```
-(verify exact nesting of `slr.interim.*`, `slr.continuous`, and where `expires_after_seconds`
-sits — the docs list them as dotted config fields.)
-
 Response contains `client_secret.value` (`s8k_cs_…`), `client_secret.expires_at`, and
 `ice_servers`. The secret is valid for ONE call; `expires_after_seconds` 10–600, default 60
 (waiting-room time does not count). **Session config is locked at minting** — `session.update`
@@ -71,7 +66,7 @@ events.onmessage = (e) => handleEvent(JSON.parse(e.data));
 
 // The SDP offer MUST contain an audio section before the video section.
 // Presenter: no mic needed → add an audio transceiver first, then the camera track.
-pc.addTransceiver("audio", { direction: "sendonly" });           // (verify direction value)
+pc.addTransceiver("audio", { direction: "sendonly" });
 const media = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } });
 media.getVideoTracks().forEach((t) => pc.addTrack(t, media));
 
@@ -95,8 +90,8 @@ pc.close();
 ```
 
 For audience questions: `getUserMedia({ audio: true })`, add the mic track (audio section
-first). Whether a video section is required for ASR-only sessions is unknown (verify); if needed,
-add `pc.addTransceiver("video", { direction: "inactive" })` after the audio.
+first). The call also gets an empty video
+section: `pc.addTransceiver("video", { direction: "inactive" })` after the audio.
 
 - Trickle ICE: `PATCH <callUrl>` with `Content-Type: application/trickle-ice-sdpfrag` → 204.
   ICE restarts are not supported (on failure: hang up and start a new call with a new secret).
@@ -152,8 +147,7 @@ Speech recognition (ASR) events (audience questions):
 - `asr.transcript.delta` / `asr.transcript.done`, sharing `item_id`. Segment times are from the
   start of the call audio. No `model` or `confidence`. ASR segment ids do not work with /feedback.
 - client → server: `asr.mute`, `asr.unmute` → acks `asr.muted`, `asr.unmuted`.
-- Whether ASR output includes punctuation is not documented (verify). If not, punctuate in the
-  server (simple rules) or with the optional LLM step.
+- ASR text is cased and punctuated (not documented, seen in real sessions).
 
 Session config fields (locked at minting): `modalities` (`slr` default, `asr`, `slg`),
 `slr.model`, `slr.interim.model`, `slr.interim.rate_hz` (default 2), `slr.fps` (15 default or 30),
@@ -180,27 +174,13 @@ Content-Type: application/json
 - `input` 1–4,096 chars (413 `payload_too_large` above). Alternative: `segments` (≤500 items,
   ≤20,000 chars total) with `text`, `start`, `end`.
 - No documented speed, format, tone or instruction fields. → Speed is applied client-side with
-  `audio.playbackRate`; tone needs an expressive provider (nice to have, see 04 §5).
+  `audio.playbackRate`.
 - Billed in input seconds (length of generated audio).
-
-## REST sign translation — optional (upload a recorded rehearsal video)
-
-- `POST /v1/sign/translations` with `{ "model": "iris.5.gaze", "input": { … } }` → `202` with
-  `{ id: "slrtx_…", object: "sign.translation", status: "queued" }`.
-- Poll `GET /v1/sign/translations/{id}` until `status: "completed"` → `text` (and segments;
-  optional SRT/VTT). Or use a webhook. Takes ~46–67 s for a 2-minute video — **not for live use**.
-- Input forms (send exactly one as `input`): `{ "file_id": "file_…" }` (upload via
-  `POST /v1/files`, multipart with `purpose=input` sent BEFORE `file`; wait until the file is
-  `ready`, else `409 file_not_ready`), `{ "url": "https://…" }` (public https, no redirects), or
-  `{ "data": "<base64>", "mime_type": "video/mp4" }` (≤100 MB decoded). Media type is detected
-  from bytes. WebM support is not documented (verify) — if MediaRecorder WebM is rejected,
-  transcode to MP4 on the server with `ffmpeg-static`.
 
 ## Feedback — send rehearsal corrections back to Sign-Speak
 
-- `POST /v1/feedback` — "rate or correct a segment", using a sign-recognition `segment_id`.
-  (verify request body fields in the API reference before implementing.) Fire-and-forget from
-  `dictionary/learn`; never block the UI on it. This shows meaningful API use in the submission.
+- `POST /v1/feedback` with `{ "segment_id", "rating": "bad", "correction" }` when the presenter saves a
+  corrected take. It runs in the background and never blocks the screen.
 
 ## Usage, limits and errors
 
@@ -214,55 +194,18 @@ Content-Type: application/json
 - Error format: see https://docs.sign-speak.com/guides/errors.md — map `code` + `message` into a
   user-visible toast.
 
-## Open questions (resolve in milestone 1, write answers here)
+## What real sessions showed
 
-Checked against the live docs on Dec 22, 2026 (guides/realtime.md, guides/errors.md,
-guides/versioning.md, the per-endpoint API reference, and asyncapi.json). "Docs" means the docs
-say so; "Real test" means only a real session can confirm it.
-
-1. **Client-secret nesting.** Docs: `expires_after_seconds` is top level (10–600, default 60).
-   Everything else is under `session`: `modalities`, `slr.model`, `slr.fps`,
-   `slr.interim.{model, rate_hz}`, `slr.eagerness` (continuous only), `slr.continuous`,
-   `slr.sign_activity_detection.{enabled, autotrigger}`, `asr.{model, hint}`, `metadata`.
-   Response 201: `{ id, object, client_secret: { value, expires_at }, session, ice_servers }`.
-   Implemented in `apps/server/src/signspeak/realtimeSecrets.ts`. **Real test:** confirm the
-   account accepts it.
-2. **Two beta values.** Docs: one header, comma-separated:
-   `Sign-Speak-Beta: slr-continuous, sign-activity-detection`. A beta field without the header
-   gives `403 beta_required`; an unknown beta name gives `400 unknown_beta`. Our server falls back
-   A → B → C on those codes (and on `invalid_parameter` naming a preview field), and the dev page
-   shows each refusal. **Real test:** which modes the account accepts.
-3. **ASR-only video m-line.** Not documented. The docs say audio is read from the first media
-   section and video from the second. **Real test in M5.**
-4. **ASR punctuation/casing.** Not documented. **Real test in M5.**
-5. **`/feedback` body.** Docs: `{ "segment_id": "seg_…", "rating": "good" | "bad",
-   "correction"?: string, "comment"?: string (≤ 2,000) }` → 201. ASR segment ids are rejected.
-6. **WebM for `/sign/translations` and `/files`.** Not documented. Media type is detected from the
-   bytes; unsupported media gives `422 unsupported_media`. Only relevant if we upload rehearsal
-   videos (optional).
-7. **Hackathon quota.** `GET /v1/usage?start_time=<unix>` returns
-   `quota.input_seconds.{ limit_seconds, used_seconds }` (rolling 30 days). Shown on
-   `/dev/realtime` and used by the quota guard. **Real test:** read the real numbers.
-8. **(New) Is the `Location` header readable from the browser (CORS expose)?** Not documented.
-   The WebRTC client falls back to `<callsUrl>/<session.id>` from `session.created` so it can
-   always hang up. **Real test:** check that hang-up uses the Location URL and the session ends.
-9. **(New) Is `addTransceiver("audio", { direction: "sendonly" })` accepted for the empty audio
-   section?** Not documented. **Real test.**
-
-**Real-test results (Dec 23, 2026, real mode, about 17 seconds of quota in total):**
-- Q1, Q2, Q9: the account accepted the first try, **mode A** (continuous recognition with sign
-  activity detection), with the nested secret body and the `sendonly` empty audio section; no
-  fallback was needed.
-- Q3: an ASR-only call with the microphone track and an `inactive` video section works
-  (audience and room-microphone questions were captioned).
-- Q4: ASR output **is cased and punctuated** ("How does the system handle Kafka streams when the
-  network is slow?"). A pause ends an item with a full stop; the app joins items that continue a
-  sentence ("streams. When" → "streams when").
-- Q7: the hackathon quota is `limit_seconds: 36000` (600 minutes), not about 100 minutes.
-- Timing: client secret about 0.3 s, `POST /realtime/calls` about 1.3 s, ready to sign after
-  3.5–5 s in total (one cold call took 9.6 s). Text to speech for a one-sentence line plays within
-  about 2–3 s of the line, including the 1 s send delay.
-- Q8 (Location header) is still unverified; hang-up also works through the `session.id` fallback.
+**First real session (Dec 23, 2026):**
+- The account accepted continuous recognition with sign activity detection on the first try, so no
+  fallback was needed. The offer had an empty `sendonly` audio section before the camera.
+- A speech-recognition call works with the microphone track and an `inactive` video section.
+- ASR text is cased and punctuated. A short pause ends an item with a full stop, so the app joins
+  items that continue a sentence ("streams. When" → "streams when").
+- Client secret about 0.3 s, `POST /realtime/calls` about 1.3 s, ready to sign after 3.5 to 5 s
+  (one cold call took 9.6 s). A one-sentence line plays 2 to 3 s after it is final, including the
+  1-second send delay.
+- The quota was 36,000 input seconds (600 minutes) per rolling 30 days.
 
 **Recognition test with real signing (Dec 27, 2026, about 2.5 minutes of quota).** Two openly
 licensed videos played as the camera of the live page: CDC "ASL Video Series – Parents Supporting
@@ -281,7 +224,15 @@ signer's own upload), both from Wikimedia Commons.
   The CDC video kept phrases ("When parents", "Children may feel") and the gist, but not the
   exact sentences of the transcript.
 
-Other facts from the docs, used in M1:
+## Details worth knowing
+
+- `expires_after_seconds` is at the top level of the client-secret request; everything else is under
+  `session`.
+- Several beta values go in one header, separated by commas. A beta field without the header gives
+  `403 beta_required`; an unknown name gives `400 unknown_beta`. The server falls back from mode A to
+  B to C on those codes.
+- The docs do not say whether browsers may read the `Location` header, so the client can also build the
+  call address from `session.id` and always hang up.
 - Error body: `{ "error": { "type", "code", "message", "param" }, "request_id" }`; header
   `request-id`. Server event `error` has `{ error: { type, code, message, param }, fatal }`.
 - Client events need `event_id`. `slr.start` before `session.admitted` gives an error.

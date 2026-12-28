@@ -14,7 +14,6 @@ const envSchema = z
   .object({
     PORT: int(8787, 1, 65535),
     NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-    PUBLIC_BASE_URL: z.url().default("http://localhost:5173"),
     MOCK_SIGN_SPEAK: flag(true),
     /** Where talks are saved. On Render, a persistent disk's mount path (e.g. /var/data). */
     DATA_DIR: z.string().optional(),
@@ -46,10 +45,6 @@ const envSchema = z
     DATABASE_URL: z.string().optional(),
     CONTEXT_LLM_MODEL: z.string().default("qwen/qwen3.8-27b"),
     CONTEXT_LLM_TIMEOUT_MS: int(700, 1),
-    TTS_PROVIDER: z.enum(["signspeak", "elevenlabs", "gemini"]).default("signspeak"),
-    ELEVENLABS_API_KEY: z.string().optional(),
-    GEMINI_API_KEY: z.string().optional(),
-    SPEECHMATICS_API_KEY: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     const fail = (name: string, message: string) =>

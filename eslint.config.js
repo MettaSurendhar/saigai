@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   // Lint only our own code: tools may add hidden folders such as .github/.
-  { ignores: ["**/dist/**", "**/node_modules/**", "apps/server/data/**", ".*/**"] },
+  { ignores: ["**/dist/**", "**/node_modules/**", "apps/server/data/**", "demo-video/**", "private-notes/**", ".*/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

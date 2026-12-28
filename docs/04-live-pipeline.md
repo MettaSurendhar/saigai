@@ -1,4 +1,4 @@
-# 04 — Live pipeline
+# 04: Live pipeline
 
 ```
 camera ─WebRTC─▶ IRIS 5 (Sign-Speak) ─events─▶ presenter browser
@@ -38,7 +38,7 @@ Goal: emit each phrase exactly once, in order, never duplicated, never skipped.
   On `slr.transcript.done` (after stop), emit any final segment not yet emitted.
 - Modes B/C: on `slr.transcript.done`, emit one line with `id = item_id`, `rawText = text`,
   `confidence`. Show `slr.transcript.delta` text as the greyed live preview.
-- Edge cases to unit-test: a segment whose text changes between finalizing and final; a
+- Edge cases covered by tests: a segment whose text changes between finalizing and final; a
   delta that drops a tentative segment; reconnect mid-talk (new call → new ids; never re-emit old
   text); empty/whitespace segments (skip); very long segments (> 300 chars: split on sentence
   punctuation before TTS).
@@ -56,8 +56,8 @@ Output: `{ text, changes[] }`. Must run in < 20 ms for stages 1–2.
 **Stage 2 — Glossary fuzzy match.**
 - Build the candidate list = glossary terms + capitalised words/acronyms extracted from the
   current slide ±1 slide (more weight) and the rest of the deck.
-- For each token/bigram in the text that is NOT a common English word (use a small built-in
-  frequency list, e.g. top 20k words) compare to candidates with Jaro-Winkler (or normalized
+- For each token/bigram in the text that is NOT a common English word (from a built-in
+  word list) compare to candidates with Jaro-Winkler (or normalized
   Levenshtein). Replace if similarity ≥ 0.88 (configurable) and lengths are within ±40%.
 - Also catch fingerspelling-like output: sequences of single letters or hyphenated letters
   ("K-A-F-K-A", "k a f k a") → join and fuzzy-match.
@@ -66,9 +66,8 @@ Output: `{ text, changes[] }`. Must run in < 20 ms for stages 1–2.
 **Stage 3 — LLM fixer (optional, `CONTEXT_LLM_ENABLED=true`).**
 - Model: a fast Groq model (`CONTEXT_LLM_MODEL`, default `qwen/qwen3.8-27b`, reasoning off) through
   Groq's OpenAI-compatible chat completions API with JSON mode, temperature 0, **hard timeout
-  700 ms** — on timeout or error, use stage 2 output. (Changed from Claude Haiku on Dec 23, 2026:
-  no Anthropic key was available.)
-- **As built (Groq):** `qwen/qwen3.8-27b` with `reasoning_effort: "none"` measured 140–330 ms per line
+  700 ms** — on timeout or error, use stage 2 output.
+- Speed and limits: `qwen/qwen3.8-27b` with `reasoning_effort: "none"` measured 140–330 ms per line
   (gpt-oss models 330–660 ms with worse casing). The free key allows **100 requests a day per
   model** and 8,000 tokens a minute, so: (1) lines that already start with a capital, end with
   punctuation and contain no unusual word outside the talk's terms skip the AI (`needsAi` in
@@ -93,7 +92,7 @@ Output: `{ text, changes[] }`. Must run in < 20 ms for stages 1–2.
 ## 4. Dictionary learning (rehearsal) — `dictionary.ts`
 
 When the presenter saves a corrected take (`rawText` → `correctedText`):
-1. Word-level diff (e.g. `diff` package, `diffWords`).
+1. Word-level diff (`diffWords` from the `diff` package).
 2. For each replaced span (removed X, added Y, both ≤ 4 words): upsert entry
    `heard = normalize(X)`, `meant = Y`, `hits += 1`, `source: "rehearsal"`.
 3. Ignore pure punctuation/casing changes and replacements of common function words
@@ -102,17 +101,14 @@ When the presenter saves a corrected take (`rawText` → `correctedText`):
    other words require `hits >= 2` (avoid over-fitting one bad take). Presenter can toggle any entry.
 5. Fire-and-forget `POST /feedback` with the segment id and corrected text.
 
-Unit-test: "we use cafka for streams" → "we use Kafka for streams" creates `cafka → Kafka`;
+Tested: "we use cafka for streams" → "we use Kafka for streams" creates `cafka → Kafka`;
 casing-only edits create nothing; "the" → "a" creates nothing.
 
 ## 5. Voice (TTS) and the voice queue (server) — `voiceQueue.ts`, `tts.ts`
 
 - Provider interface: `synthesize(text, voice) → { mp3: Buffer, durationMs? }`.
-  - MVP: Sign-Speak `POST /audio/speech`, `voice: default-female | default-male`, `model: tts.1`.
-  - Nice to have: expressive provider for `tone` (ElevenLabs streaming TTS or Gemini TTS, which
-    takes natural-language style prompts such as "Say warmly and confidently:"). Behind the same
-    interface; selected by `VoiceSettings.provider`.
-  - Mock: returns a short silent/beep MP3 from `apps/server/src/mock/`.
+  - Real: Sign-Speak `POST /audio/speech`, `voice: default-female | default-male`, `model: tts.1`.
+  - Mock: returns a silent MP3 of the right length (`apps/server/src/mock/`).
 - Queue per room, strictly ordered by arrival:
   1. `line:final` arrives → fix → status `pending` → wait `sendDelayMs` (default 1000, 0–3000).
      During this window the presenter can `line:drop`.
@@ -120,7 +116,7 @@ casing-only edits create nothing; "the" → "a" creates nothing.
      mode `drop` → status `dropped`.
   3. Otherwise synthesize (start TTS during the send delay to hide latency; discard if dropped),
      then broadcast `voice:play` + `caption`, status `speaking`; mark `spoken` after the audio
-     duration (or when the first audience device reports `voice:ended`).
+     duration.
 - Hold pressed → broadcast `voice:stop` immediately (audience stops current audio and clears
   its local queue).
 - Hold released → held lines go out at once, before any newer line still in its send delay.
@@ -140,18 +136,9 @@ casing-only edits create nothing; "the" → "a" creates nothing.
   then "Send" ends the session (DELETE call URL). Max 60 s per question.
 - Forward `asr.transcript.delta/done` text as `question:delta/done` → presenter panel updates live.
 - Punctuation: if ASR text lacks it, add sentence-final punctuation and capitalisation with simple
-  rules (question words → "?"); optional LLM polish with the same guards as §3 (no new words).
+  rules (question words → "?").
 - Fallback: if minting fails with a session-limit error, use the browser Web Speech API on the
   asker's phone for that question.
-
-**Room reactions (nice to have).** A "room device" (audience page in room-device mode near the
-audience) streams room audio to Speechmatics real-time with audio events enabled (music,
-laughter, applause; only one event type is active at a time in real time). Server turns events
-into tags shown in the questions panel as a timeline item, e.g. `[laughter]`, `[applause]`.
-Needs `SPEECHMATICS_API_KEY`; keep it fully optional.
-
-**Tone tags (nice to have).** LLM labels a finished question with one of: curious, confused,
-excited, concerned, neutral — displayed as "(sounds curious — inferred)". Off by default.
 
 ## 7. Latency budget (target: audience hears speech ≤ 4 s after the signer finishes a phrase)
 
@@ -161,19 +148,20 @@ excited, concerned, neutral — displayed as "(sounds curious — inferred)". Of
 | Socket to server | < 100 ms |
 | Context fixer stages 1–2 (+ LLM, optional) | < 20 ms (+ ≤ 700 ms) |
 | Send delay (presenter safety window) | 1,000 ms default — TTS runs in parallel |
-| TTS (Sign-Speak, one sentence) | measure; target < 800 ms |
+| TTS (Sign-Speak, one sentence) | < 800 ms |
 | Broadcast + audio start | < 300 ms |
 
-Show the measured "speech delay" (time from `line:final` to `voice:play`) on the presenter screen.
-If it exceeds 5 s for 3 lines in a row, suggest lowering the send delay or disabling the LLM stage.
+The presenter's screen shows the measured "speech delay" (time from `line:final` to `voice:play`).
+In real sessions a one-sentence line plays about 2 to 3 seconds after it is final, including the
+1-second send delay (see `docs/03-sign-speak-api.md`).
 
 ## 8. Failure handling
 
 - `session.ended` with `expired`/`worker_error` or ICE failure → banner "Reconnecting…", mint a new
   secret and a new call automatically once; keep already-spoken lines; never re-emit old text.
-- `quota_exceeded` → stop, show "Sign-Speak minutes used up", switch the strip to manual-typing
-  fallback (presenter can type a line to speak) so a demo can still finish.
+- `quota_exceeded` → stop, show "Sign-Speak minutes used up", and let the presenter keep
+  going by typing lines to speak.
 - Socket disconnect on the audience side → auto-reconnect and rejoin the room; do not replay
   missed audio (show the missed captions instead).
-- Always DELETE the call URL on End, on page unload (`navigator.sendBeacon` to our server, which
-  ends it with the secret key if needed), and after `MAX_SESSION_SECONDS`.
+- The call is always ended with DELETE: on End, when the page closes (`fetch` with `keepalive`),
+  after a minute without signing, and at the session time limit.

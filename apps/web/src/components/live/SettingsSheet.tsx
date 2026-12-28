@@ -76,7 +76,7 @@ export function SettingsSheet(p: Props) {
         <div className="flex items-center justify-between rounded-[10px] border border-line p-3 sm:hidden"><b className="text-[15px]">Light or dark</b><ThemeToggle className="btn" /></div>
         <div><p className="lbl">Keyboard</p>
           <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 text-[15px]">
-            {[["H", "Hold or resume the voice"], ["D", "Drop the next line"], ["← →", "Previous or next slide"], ["Space", "Sign while held down (manual mode)"]].map(([k, v]) => (
+            {[["H", "Hold or resume the voice"], ["D", "Drop the next line"], ["← →", "Previous or next slide"], ["Space", "Sign while held down (manual mode)"], ["?", "Open this panel"]].map(([k, v]) => (
               <div key={k} className="contents"><dt><span className="kbd">{k}</span></dt><dd className="m-0">{v}</dd></div>
             ))}
           </dl>

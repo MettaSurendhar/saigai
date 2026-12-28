@@ -1,110 +1,157 @@
-# Saigai
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+    <img src="docs/images/logo-light.png" alt="Saigai" width="320">
+  </picture>
+</p>
 
-*Saigai (சைகை) is Tamil for "sign" or "gesture".*
+<p align="center"><strong>You sign. They hear.</strong><br>
+A live spoken voice for Deaf presenters, built on Sign-Speak's IRIS 5.</p>
 
-Saigai gives a Deaf presenter a live spoken voice they control. The presenter signs
-naturally in ASL to a camera; Sign-Speak's IRIS 5 model translates it to English in real time;
-a context step fixes names and technical terms using the presenter's slides, glossary and
-rehearsal corrections; and the room hears it as natural speech. Audience questions come back to
-the presenter as live captions.
+<p align="center">
+  <a href="https://saigai.onrender.com"><strong>Open the app</strong></a> &nbsp;|&nbsp;
+  <a href="https://saigai.onrender.com/demo">72-second walkthrough</a> &nbsp;|&nbsp;
+  <a href="https://saigai.onrender.com/about">How to test it</a> &nbsp;|&nbsp;
+  <a href="docs/03-sign-speak-api.md">Sign-Speak integration</a>
+</p>
+
+![The presenter's live screen: the presenter signs to the camera, and the next line waits with a Drop button before it is spoken](docs/images/live.webp)
+
+*Saigai (சைகை) is Tamil for "sign" or "gesture". The logo is the syllable சை drawn as a closed fist,
+the ASL handshape for S.*
 
 Built for the IRIS 5 Hackathon (Build with Sign-Speak), December 2026.
 
+## The problem
+
+When a Deaf person gives a talk, someone else usually voices it. The presenter cannot hear what is
+said in their name, names and technical terms often come out wrong, and interpreters are hard to book.
+
+Saigai lets the presenter sign naturally, **see every line before the room hears it**, stop or drop a
+line at any moment, and read audience questions as live captions.
+
 ## What it does
 
-- **Rehearse** (`/p/:id/rehearse`): upload slides (PDF), add a script and glossary, sign takes,
-  correct what IRIS heard. Corrections become a personal dictionary ("cafka" → "Kafka") and are
-  sent to Sign-Speak as feedback. Pick and preview the voice.
-- **Before live**: choose how the audience listens.
-  - **Room speakers**: the presenter's device plays the voice through the venue's sound system
-    (output device picker, a test sound with a visible level meter for a presenter who cannot hear
-    it). Optional caption screen for a projector (`/r/:code/screen`), questions captioned from
-    the room microphone, and a QR code for captions on phones.
-  - **Personal devices**: each person scans a QR code and listens on their own phone with earbuds.
-- **Live** (`/p/:id/live`): camera with a signing indicator, a transcript of what is speaking now,
-  what is up next (with a countdown and Drop) and what was said, fixed words marked, **Hold voice**
-  (`H`) that silences every device at once, slide control, the questions panel, and session
-  settings (send delay, hold behaviour, listening mode, transcript download).
-- **Audience** (`/r/:code`): tap to join and turn on sound, read large captions, follow the slides,
-  raise a hand and ask by voice (or by typing). In room-speakers mode phones show captions only.
+| | |
+|---|---|
+| **Rehearse** | Add slides (PDF) and key terms, sign a take, and correct what IRIS heard. Each correction becomes a rule ("cafka" → "Kafka") that live mode uses. |
+| **Go live** | ASL becomes spoken English for the room. The presenter sees what is being said, what is next and which words were fixed. |
+| **Stay in control** | A short delay before each line, **Drop** for a single line, and **Hold voice** (`H`), which silences every device at once. |
+| **Reach the room** | Through the venue's speakers with a caption screen, or on each person's own phone by QR code. |
+| **Take questions** | Someone raises a hand on their phone and speaks. The question appears as text on the presenter's screen. |
 
-Light and dark themes (plum palette, Atkinson Hyperlegible Next), keyboard shortcuts, and layouts
-for phones, tablets and laptops.
+<table>
+  <tr>
+    <td width="70%"><img src="docs/images/question.webp" alt="A spoken audience question appears as text on the presenter's screen"></td>
+    <td width="30%" rowspan="2"><img src="docs/images/audience.webp" alt="The audience page on a phone, with large captions and a Raise hand button"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/rehearse.webp" alt="Rehearse: what IRIS heard, what live mode will say, and the presenter's correction"></td>
+  </tr>
+</table>
 
-## How it works
+## How Sign-Speak is used
 
+```mermaid
+flowchart LR
+  cam["Presenter's camera"] -- WebRTC --> iris["Sign-Speak IRIS 5"]
+  iris -- "phrases" --> pres["Presenter's browser"]
+  pres -- "each final phrase, once" --> fix["Context fixer"]
+  fix --> queue["Voice queue: delay, drop, hold"]
+  queue --> tts["Sign-Speak text to speech"]
+  tts --> room["Room speakers and phones: voice and captions"]
+  mic["Audience microphone"] -- WebRTC --> asr["Sign-Speak speech recognition"]
+  asr -- "question text" --> pres
 ```
-camera ─WebRTC─▶ Sign-Speak IRIS 5 ─events─▶ presenter browser (segment tracker: each phrase once)
-                                               │ line:final (Socket.IO)
-                                               ▼
-                              server: context fixer → voice queue (send delay, hold, order)
-                                               │ Sign-Speak text to speech (MP3)
-                                               ▼
-                              every audience device: voice + captions
-audience mic ─WebRTC─▶ Sign-Speak ASR ─▶ question text ─▶ presenter's questions panel
-```
 
-Sign-Speak APIs used: `/realtime/client_secrets` and `/realtime/calls` (IRIS 5 glance with
-glimpse interim results, continuous recognition, sign activity detection, ASR), `/audio/speech`,
-`/feedback`, `/usage`. The API key never leaves the server; browsers get one-call client secrets.
+| Sign-Speak API | What Saigai does with it | Code |
+|---|---|---|
+| `POST /realtime/client_secrets` | The server creates a one-call secret, so the API key never reaches a browser | [realtimeSecrets.ts](apps/server/src/signspeak/realtimeSecrets.ts) |
+| `POST /realtime/calls` with `iris.5.glance` | Live ASL to English over WebRTC, with `iris.5.glimpse` for fast interim text, continuous recognition and sign activity detection | [signspeakRealtime.ts](apps/web/src/lib/signspeakRealtime.ts), [segmentTracker.ts](apps/web/src/lib/realtime/segmentTracker.ts) |
+| `POST /realtime/calls` with `asr.1` | Captions audience questions, with the talk's terms as a hint | [useAsk.ts](apps/web/src/lib/ask/useAsk.ts) |
+| `POST /audio/speech` | The presenter's voice | [tts.ts](apps/server/src/signspeak/tts.ts) |
+| `POST /feedback` | Sends rehearsal corrections back to Sign-Speak | [feedback.ts](apps/server/src/signspeak/feedback.ts) |
+| `GET /usage` | Usage meter, and a guard that keeps minutes in reserve | [usage.ts](apps/server/src/signspeak/usage.ts) |
 
-Stack: npm workspaces with `apps/web` (Vite, React, TypeScript, Tailwind), `apps/server`
-(Node 20, Express, Socket.IO, TypeScript) and `packages/shared` (zod schemas and types). Data is
-kept in JSON files under `apps/server/data/`. See `docs/` for the full specs.
+If the preview features are refused, Saigai falls back to pause-based recognition, then to manual
+start and stop. Settings, timings and lessons from real sessions are in
+[docs/03-sign-speak-api.md](docs/03-sign-speak-api.md).
+
+Between IRIS and the voice, the **context fixer** corrects names and terms using the rehearsal rules
+and the slides. An optional AI step (Groq) may only fix spelling, casing, punctuation and word order;
+a result that adds numbers or too many new words is thrown away. Every change is marked on the
+presenter's screen.
+
+## Try it
+
+No sign-in, and nothing to install.
+
+1. Open [saigai.onrender.com](https://saigai.onrender.com). You get your own copy of "Demo talk".
+2. Choose **Go live**, then **Personal devices**.
+3. Scan the QR code with a phone, or open the link in a second tab, and press **Join and turn on sound**.
+4. Press **Start presenting** and sign to the camera. If you do not sign, type a line and press **Speak**.
+5. Press `H` to hold the voice, and again to resume.
+6. On the phone, press **Raise hand to ask** and ask a question.
+
+To protect the API minutes, each device gets five live sessions of three minutes a day.
 
 ## Run it locally
 
-Requires Node 20.19 or newer.
+Needs Node 20.19 or newer. Mock mode replays saved recognition events, so no API key or minutes are needed.
 
 ```bash
 npm install
-cp .env.example .env        # keep MOCK_SIGN_SPEAK=true to use no API minutes
-npm run dev                 # server on :8787, web on http://localhost:5173
+cp .env.example .env
+npm run dev          # http://localhost:5173
 ```
 
-Open http://localhost:5173. There is no sign-in: each browser gets an anonymous device id and its
-own copy of "Demo talk". To try the audience page
-on a phone on the same Wi-Fi, run `LAN=1 npm run dev` and open the presenter page with the
-computer's network address (for example `http://192.168.0.10:5173`), so the room link and QR code
-point to an address the phone can reach. Phones need HTTPS for the microphone, so questions are
-typed in this setup. In mock mode, recognition
-replays saved event logs, speech is a silent MP3 of the right length, and nothing calls
-Sign-Speak. The hidden page `/dev/realtime` shows every real-time event, for testing real mode.
+For the real API, set `MOCK_SIGN_SPEAK=false` and `SIGN_SPEAK_API_KEY` in `.env`.
 
-Other commands: `npm test` (Vitest, all workspaces), `npm run typecheck`, `npm run lint`,
-`npm run build`, then `npm start` to serve the built app from the server.
+| Command | What it does |
+|---|---|
+| `npm test` | 236 unit and integration tests |
+| `npm run typecheck`, `npm run lint` | Static checks |
+| `npm run build`, `npm start` | Production build, served by one Node server |
 
-## Deploy
+To try a phone on the same Wi-Fi, run `LAN=1 npm run dev` and open the app at the computer's network
+address. Phones only allow the microphone over HTTPS, so type questions in this setup.
 
-`render.yaml` describes one Render web service (HTTPS is required for camera and microphone).
-Set `ADMIN_PASSCODE` (must differ from the default in production),
-`SIGN_SPEAK_API_KEY` and `DATABASE_URL` in the Render dashboard. Render's free file system is
-wiped on every restart, deploy and sleep, so talks, learned rules and usage events are kept in a
-free Postgres database (Neon recommended): set `DATABASE_URL` to its connection string and the
-server creates its two tables on first start. Without `DATABASE_URL` it uses files in
-`DATA_DIR` (default `apps/server/data`). A "Demo talk" with an
-illustrated six-slide deck is added on first boot; the same deck is in
-`apps/server/seed/demo-talk.pdf` for uploading or for a demo video.
+**Deploy:** [render.yaml](render.yaml) describes one free Render service. Set `ADMIN_PASSCODE`,
+`SIGN_SPEAK_API_KEY` and `DATABASE_URL` (a Postgres database, such as Neon's free plan). Without
+`DATABASE_URL`, talks are saved as files.
 
-## Safety limits
+## Inside the code
 
-Live sessions hang up after `MAX_SESSION_SECONDS` (600), after a minute with no signing, on a
-fatal error and when the page closes. New sessions are refused when fewer than
-`QUOTA_RESERVE_SECONDS` remain, unless the admin passcode is used. Failed Sign-Speak calls are
-shown with their error code and never retried more than once.
+```
+apps/web          React, TypeScript, Vite, Tailwind
+apps/server       Node, Express, Socket.IO: context fixer, voice queue, rooms, Sign-Speak client
+packages/shared   Event and data types checked with zod, used by both
+```
 
-Because anyone can open the app, real mode also limits each device per day (UTC): live sessions
-of at most `VISITOR_SESSION_SECONDS` (180), `VISITOR_SESSIONS_PER_DAY` (5) sessions,
-`VISITOR_QUESTIONS_PER_DAY` (10) questions and `VISITOR_PREVIEWS_PER_DAY` (20) voice previews,
-plus `ALL_VISITORS_SESSIONS_PER_DAY` (60) sessions across all devices. A device sees only the talks
-it created. The admin passcode is exempt.
+- [Product](docs/01-product-spec.md): who it is for and what each screen does
+- [Architecture](docs/02-architecture.md): parts, data and events
+- [Sign-Speak integration](docs/03-sign-speak-api.md): endpoints, settings and real test results
+- [Live pipeline](docs/04-live-pipeline.md): from a signed phrase to a spoken line
+- [Design and accessibility](docs/05-ui-spec.md)
 
-## Usage page
+## Accessibility and privacy
 
-`/usage` (admin passcode) shows how many devices used Saigai, presenters and audience, live
-sessions, lines spoken and questions, active devices per day, which features were used, and the
-device type, operating system and browser mix, with a CSV export of every event. Events are
-anonymous: a random device id, the feature, and coarse device facts (type, OS, browser, screen
-size, language, time zone). No names, IP addresses, transcripts, audio or video are stored, and
-nothing is counted when the browser sends Do Not Track or Global Privacy Control. Logs are daily
-rows in the `seigai_usage_events` table (or JSON Lines files in `DATA_DIR/usage` without a database).
+- Nothing on the presenter's screens depends on sound. Every state has text and an icon.
+- Everything works by keyboard. Captions are announced to screen readers and can be resized.
+- Light and dark themes, reduced motion, and layouts from small phones to laptops.
+- Saigai does not store video, audio or live transcripts. Camera video goes only to Sign-Speak.
+  When the AI step is on, the text of some lines, with the slide text, is sent to Groq.
+- There are no accounts. Usage counts are anonymous, and off when the browser sends Do Not Track.
+
+## Known limits
+
+- Recognition was tested with openly licensed ASL videos, not yet with a Deaf presenter in front of
+  a live audience. That is the next step.
+- Fluent signing without pauses arrives in chunks, roughly every ten seconds.
+- One audience member can ask by voice at a time, because an account has two live sessions.
+
+## Credits
+
+- ASL footage: Tyler Hetu, "Deaf culture intro", [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons (trimmed)
+- Fingerspelling drawings: public domain, via Wikimedia Commons
+- Typefaces: Lexend and Atkinson Hyperlegible Next, SIL Open Font License
