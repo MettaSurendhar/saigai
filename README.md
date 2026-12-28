@@ -10,12 +10,13 @@ A live spoken voice for Deaf presenters, built on Sign-Speak's IRIS 5.</p>
 
 <p align="center">
   <a href="https://saigai.onrender.com"><strong>Open the app</strong></a> &nbsp;|&nbsp;
+  <a href="https://youtu.be/7lyxBkmuw-o"><strong>Watch the video</strong></a> &nbsp;|&nbsp;
   <a href="https://saigai.onrender.com/demo">72-second walkthrough</a> &nbsp;|&nbsp;
   <a href="https://saigai.onrender.com/about">How to test it</a> &nbsp;|&nbsp;
   <a href="docs/03-sign-speak-api.md">Sign-Speak integration</a>
 </p>
 
-![The presenter's live screen: the presenter signs to the camera, and the next line waits with a Drop button before it is spoken](docs/images/live.webp)
+[![Watch the 3-minute demo video on YouTube](docs/images/demo-video.webp)](https://youtu.be/7lyxBkmuw-o)
 
 *Saigai (சைகை) is Tamil for "sign" or "gesture". The logo is the syllable சை drawn as a closed fist,
 the ASL handshape for S.*
@@ -31,6 +32,8 @@ Saigai lets the presenter sign naturally, **see every line before the room hears
 line at any moment, and read audience questions as live captions.
 
 ## What it does
+
+![The presenter's live screen: the presenter signs to the camera, and the next line waits with a Drop button before it is spoken](docs/images/live.webp)
 
 | | |
 |---|---|
@@ -153,5 +156,6 @@ packages/shared   Event and data types checked with zod, used by both
 ## Credits
 
 - ASL footage: Tyler Hetu, "Deaf culture intro", [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons (trimmed)
+- Demo video: music "Inspired" by Kevin MacLeod (incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); people by Open Peeps, CC0; hand photo by Kelly Sikkema, CC0; narration by Google Gemini text to speech
 - Fingerspelling drawings: public domain, via Wikimedia Commons
 - Typefaces: Lexend and Atkinson Hyperlegible Next, SIL Open Font License
