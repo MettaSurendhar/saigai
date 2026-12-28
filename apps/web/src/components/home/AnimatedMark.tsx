@@ -5,17 +5,17 @@ import { HAND, LETTERS } from "../ui/logoPaths";
 
 const LOOP_MS = 12_000;
 
-/** The solid fist stays; inside it சை is written and unwritten, then a hand is drawn and undrawn. Not playing: the logo. */
-export function AnimatedMark({ playing, className }: { playing: boolean; className?: string }) {
+/** The solid fist stays; inside it சை is written and unwritten, then a hand is drawn and undrawn. Like a GIF, it loops for good; with reduced motion it is the plain logo. */
+export function AnimatedMark({ className }: { className?: string }) {
   const lines = useRef<SVGGElement>(null);
   useEffect(() => {
-    if (!playing || !lines.current) return;
+    if (!lines.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const paths = [...lines.current.querySelectorAll("path")];
     const strokes = paths.map((p, i): Stroke => ({ length: p.getTotalLength(), group: i < LETTERS.length ? "letters" : "hand" }));
     const frames = writeLoop(strokes);
     const running = paths.map((p, i) => p.animate(frames[i] ?? [], { duration: LOOP_MS, iterations: Infinity }));
     return () => running.forEach((a) => a.cancel());
-  }, [playing]);
+  }, []);
 
   return (
     <LogoMark className={className}>

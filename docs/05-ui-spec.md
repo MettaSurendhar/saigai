@@ -9,14 +9,22 @@
   green; every state also has text and an icon.
 - **Type**: Atkinson Hyperlegible Next (self-hosted), body 17 px, live line 22–27 px, captions 25 px+.
 - **Logo**: the joined Tamil syllable சை carved into a closed fist, the ASL handshape for S
-  (`LogoMark.tsx`, 32 px and up). The favicon (`public/favicon.svg`) keeps the same outline with only
-  the knuckles and thumb, so it stays clear at 16 px.
+  (`LogoMark.tsx`, 32 px and up). The favicon and the phone home-screen
+  icon use the same fist with the drawn hand (ASL S) inside.
 - **Home**: "You sign. (logo) They hear." with soft ripples spreading from the logo
-  (`styles/home.css`), then the demo talk, New talk, a room code box, How it works and talks in two
+  (`styles/home.css`), then Watch the demo, New talk, a room code box, How it works and talks in two
   columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
-  real fist (ASL S) is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`) with a pause button; with
-  reduced motion it is the plain logo. This page and the name "Seigai" use Lexend; the rest of the
-  app and all captions keep Atkinson Hyperlegible Next.
+  real fist is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`). It plays like a GIF with no
+  pause button (product decision); with reduced motion it is the plain logo. The Prepare picture
+  spells K-A-F-K-A in ASL (public-domain drawings from Wikimedia Commons, `public/signs/`). This page
+  and the name "Seigai" use Lexend; the rest of the app and all captions keep Atkinson Hyperlegible
+  Next.
+- **Watch the demo** (`/demo`): a 71 s walk through Prepare, Rehearse, Share, Present and Answer that
+  plays by itself in the browser, with no server and no Sign-Speak minutes. Everything on screen is
+  worked out from one clock (`lib/demo/script.ts`), so it can pause and jump to a step. The camera
+  shows Tyler Hetu's "Deaf culture intro" (CC BY 3.0, trimmed, credited on screen); lines and voice
+  come from recorded IRIS 5 runs, shortened. Everything spoken is also captioned. Checked at 360x640,
+  390x664, 390x844, 844x390 (sideways), 820x1180 and 1440x900.
 - **Theme**: light or dark per device (sun/moon in every top bar; in Settings on phones), applied
   before first paint.
 - **Layouts**: Live = camera and composer | transcript and questions rail (stacks on phones);

@@ -23,6 +23,9 @@ export function About() {
 
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">Try it in about 5 minutes</h2>
+        <p>
+          Short on time? <Link to="/demo" className="font-semibold text-plum-11 underline underline-offset-4">Watch the demo</Link>: the whole app in about a minute.
+        </p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>
             Open <Link to="/" className="font-semibold text-plum-11 underline underline-offset-4">Talks</Link>. No sign-in:

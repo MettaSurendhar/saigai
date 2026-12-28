@@ -1,0 +1,37 @@
+/* Watch the demo: the stage never scrolls the page; each scene fits between the top and bottom bars. */
+.demo-stage { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; padding: 12px; overflow: auto; }
+.demo-phone { overflow: hidden; width: 100%; max-width: 420px; margin-inline: auto; border: 6px solid var(--p7); border-radius: 30px; background: var(--bg); }
+.demo-rail > aside { height: 100%; max-height: none; }
+.demo-press { outline: 4px solid var(--p7); outline-offset: 3px; transform: scale(0.97); transition: transform 0.2s, outline-offset 0.2s; }
+.demo-in { animation: demo-in 0.35s ease-out; }
+.demo-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--p9); }
+.demo-paused .demo-stage * { animation-play-state: paused !important; }
+@keyframes demo-in { from { opacity: 0; transform: translateY(6px); } }
+/* Short screens (small phones, or a phone with the browser bars open): keep only what the step is about. */
+@media (max-height: 760px) and (max-width: 63.99rem) {
+  .demo-prepare ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-phone .join-mark, .demo-take:has(+ .correcting) { display: none; }
+  .demo-tall { aspect-ratio: 16 / 9; }
+  .demo-result.correcting > :first-child { display: none; }
+  .demo-rail > aside > :first-child, .demo-rail [role="tabpanel"] > p, .demo-rail [role="status"] button { display: none; }
+  .demo-phone ol { font-size: 18px !important; }
+  .demo-phone.asking > :nth-child(2) { display: none; }
+  .demo-phone.asking > :last-child { flex: 1; align-content: center; border: 0; }
+}
+/* A phone held sideways: two columns, and one short bar. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .demo-stage { padding: 8px 12px; }
+  .demo-two { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  .demo-two > :first-child:not(.card) { max-width: calc((100dvh - 172px) * 16 / 9); }
+  .demo-two > .max-lg\:hidden + div:last-child:not(.demo-phone) { grid-column: 1 / -1; }
+  .demo-two > .demo-phone { height: 100%; }
+  .demo-end { padding: 14px 20px; gap: 8px; }
+  .demo-end p { display: none; }
+  .demo-status { top: auto; bottom: 12px; }
+  .demo-take, .demo-prepare h2 { display: none; }
+  .demo-result { grid-template-columns: 1fr 1fr; padding: 12px; }
+  .demo-prepare { grid-template-columns: 1fr 1fr; align-items: center; }
+  .demo-bar { grid-template-columns: 1fr 1fr; align-items: center; }
+  .demo-bar > p { grid-column: 1 / -1; }
+}
+@media (min-width: 40rem) and (min-height: 501px) { .demo-stage { padding: 24px; } }

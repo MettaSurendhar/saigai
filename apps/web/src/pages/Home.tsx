@@ -68,7 +68,7 @@ export function Home() {
         )}
       </AppBar>
       <main id="main">
-        <Hero demoId={(talks?.find((t) => t.title === "Demo talk") ?? talks?.[0])?.id} />
+        <Hero />
         <div className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
           <PrivacyNote />
           <HowItWorks />
@@ -85,7 +85,7 @@ export function Home() {
             ) : !talks ? (
               <p role="status" className="text-muted">Loading talks…</p>
             ) : (
-              <ul className="grid gap-4 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {talks.map((t) => <PresentationCard key={t.id} talk={t} onDelete={setDeleting} />)}
                 <li className="new-tile"><NewPresentation className="new-tile-btn" /></li>
               </ul>
