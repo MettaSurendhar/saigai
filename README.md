@@ -53,7 +53,7 @@ line at any moment, and read audience questions as live captions.
 ## How Sign-Speak is used
 
 ```mermaid
-flowchart LR
+flowchart TB
   cam["Presenter's camera"] -- WebRTC --> iris["Sign-Speak IRIS 5"]
   iris -- "phrases" --> pres["Presenter's browser"]
   pres -- "each final phrase, once" --> fix["Context fixer"]
