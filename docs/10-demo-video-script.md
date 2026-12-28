@@ -3,8 +3,8 @@
 Narrated by you. Whiteboard scenes are drawn to your timing; app scenes are real footage from the
 live site in real mode, with an openly licensed ASL video as the presenter's camera.
 
-Whenever something is drawn, the camera moves in on a real hand with a marker, then pulls back to show the
-whole picture.
+A real hand with a marker draws each picture. The camera stays still while it draws; the only move
+is one gentle zoom in the opening scene.
 
 **How to read it.** Only the lines under "Say" are spoken. Read calmly, a little slower than you
 talk; leave a 2-second pause between scenes. Saigai is said "sai-gai" (சைகை, sign).
@@ -84,7 +84,7 @@ added the missing "It" (underlined).
 
 ## 5. Live (1:24–1:59) — drawn stage and crowd around real app footage
 
-**Picture:** a stage with the presenter, a laptop on the podium and a crowd holding phones. The camera goes
+**Picture:** a stage with the presenter, a laptop on the podium and a crowd holding phones. The picture cuts
 to the presenter's laptop (room code), across to the crowd (a phone joining), back to the stage (he signs and
 the English appears), and to the crowd again (they listen and read the same words).
 

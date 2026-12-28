@@ -14,11 +14,12 @@ openly licensed ASL videos; results are in `docs/03`.
 
 The app, docs and video use **Saigai**. These places are outside the code and changed by hand:
 
-- [ ] GitHub: repository Settings → General → Repository name → `saigai` (old links redirect),
-      then `git remote set-url origin https://github.com/MettaSurendhar/saigai.git`.
-- [ ] Render: an `onrender.com` address cannot be renamed. Create a new free Web Service named
-      `saigai` from the repository, with the same settings and secret values as the old one (same
-      `DATABASE_URL`, so talks are kept). Check it, then suspend the old service: two free services
+- [x] GitHub: the repository is now `MettaSurendhar/saigai`, and public. Old links redirect.
+- [ ] Render: an `onrender.com` address cannot be renamed. Open
+      <https://render.com/deploy?repo=https://github.com/MettaSurendhar/saigai>, which reads
+      `render.yaml` and creates a new free service named `saigai`. Give it the same secret values as
+      the old one (same `DATABASE_URL`, so talks are kept), and copy over any other values set by
+      hand there, such as `GROQ_API_KEY` and `CONTEXT_LLM_ENABLED`. Check it, then suspend the old service: two free services
       kept awake would use up the free monthly hours.
 - [ ] UptimeRobot: point the monitor at `https://saigai.onrender.com/api/health`.
 - [ ] Sign-Speak and Groq dashboards: only if the old name or address was entered there.

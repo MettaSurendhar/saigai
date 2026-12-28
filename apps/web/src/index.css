@@ -130,6 +130,10 @@
 @keyframes wave { 0%, 100% { height: 4px; } 50% { height: 14px; } }
 @keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
+/* Theme change: the new theme spreads over the old one (lib/theme.ts). The page stays usable meanwhile. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

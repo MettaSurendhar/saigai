@@ -1,7 +1,7 @@
 # Render blueprint: one web service that serves the API, Socket.IO and the built web app.
 services:
   - type: web
-    name: seigai # the existing service; its address cannot be renamed, see docs/09 "Name change"
+    name: saigai
     runtime: node
     plan: free # talks and usage live in a free Postgres (DATABASE_URL), so no paid disk is needed
     buildCommand: npm ci --include=dev && npm run build
