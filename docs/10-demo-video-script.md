@@ -1,6 +1,7 @@
 # 10 — Demo video script (under 3 minutes)
 
-Narrated by you. Whiteboard scenes are drawn to your timing; app scenes are real footage from the
+Narrated by a Gemini text-to-speech voice (Storyteller, Indian English), credited on the end card.
+Whiteboard scenes are drawn to the narration's timing; app scenes are real footage from the
 live site in real mode, with an openly licensed ASL video as the presenter's camera.
 
 A real hand with a marker draws each picture. The camera stays still while it draws; the only move
@@ -28,7 +29,7 @@ interpreter speaks into a microphone. The presenter's face turns worried and a q
 
 ---
 
-## 2. The problem (0:12–0:39) — whiteboard, one doodle per line
+## 2. The problem (0:12–0:41) — whiteboard, one doodle per line
 
 **Picture:** six hand-drawn cards: presenter, clock, interpreter (late); a Kafka book turning into
 coffee (names); a laugh the audience misses (jokes); "Wow!!" becoming "wow." (feeling); a full
@@ -49,13 +50,14 @@ book, and costly · No way to check
 
 ---
 
-## 3. What Saigai does (0:39–0:55) — whiteboard, four steps
+## 3. What Saigai does (0:41–1:01) — whiteboard, four steps
 
-**Picture:** the Saigai logo, then a flow drawn left to right: hands signing → IRIS on a laptop → Saigai fixing a
+**Picture:** the Saigai logo with the meaning of சைகை written under it, then a flow drawn left to right: hands signing → IRIS on a laptop → Saigai fixing a
 word → a speaker → a phone with a question, and an arrow back to the presenter.
 
 **Say:**
-> So I built Saigai.
+> So I built Saigai. In Tamil, Saigai means sign, or gesture.
+
 > You sign naturally to your camera.
 > Sign-Speak's IRIS model translates your signing,
 > Saigai fixes names and terms using your own slides,
@@ -65,7 +67,7 @@ word → a speaker → a phone with a question, and an arrow back to the present
 
 ---
 
-## 4. Rehearse (0:55–1:24) — real app footage
+## 4. Rehearse (1:01–1:30) — real app footage
 
 **Picture:** homepage → Rehearse. "Suggest from slides" adds three terms. A real take: IRIS's text
 appears while he signs, then the result card shows what IRIS heard and what Live will say. Saigai
@@ -82,31 +84,31 @@ added the missing "It" (underlined).
 
 ---
 
-## 5. Live (1:24–1:59) — drawn stage and crowd around real app footage
+## 5. Live (1:30–2:05) — drawn stage and crowd around real app footage
 
 **Picture:** a stage with the presenter, a laptop on the podium and a crowd holding phones. The picture cuts
 to the presenter's laptop (room code), across to the crowd (a phone joining), back to the stage (he signs and
 the English appears), and to the crowd again (they listen and read the same words).
 
-**Say (1:24–1:40, before the first line is spoken):**
+**Say (1:31–1:46, before the first line is spoken):**
 > Then go live.
 > Your audience scans a code and listens on their own phones, or through the room's speakers.
 > As you sign, every line appears on your screen before it is spoken.
 
-**Stop talking from 1:40 to 1:59.** Saigai's own voice says "What is Deaf culture?" at 1:41 and
-"It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:53.
-Between them (1:43–1:52) you may say one short line:
+**The narrator pauses from 1:46 to 2:05.** Saigai's own voice says "What is Deaf culture?" at 1:47 and
+"It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:59.
+Between them (1:51) comes one short line:
 > If a line is wrong, drop it before anyone hears it.
 
 **On screen:** "The presenter signs, on stage", "Saigai speaks each line", then "They hear the voice and read every word."
 
 ---
 
-## 6. Questions (1:59–2:19) — drawn stage and crowd around real app footage
+## 6. Questions (2:05–2:27) — drawn stage and crowd around real app footage
 
 **Picture:** in the crowd, someone raises a hand on the phone and the spoken question appears word by word.
 Then the stage again, with the question as text on the presenter's laptop. Nobody signs while the question is asked.
-The asker's voice is heard from 2:03 to 2:09, so speak before and after it.
+The asker's voice is heard from 2:10 to 2:16, with narration before and after it.
 
 **Say:**
 > And when the audience has a question,
@@ -118,10 +120,10 @@ The asker's voice is heard from 2:03 to 2:09, so speak before and after it.
 
 ---
 
-## 7. Impact (2:19–2:37) — whiteboard
+## 7. Impact (2:27–2:42) — whiteboard
 
-**Picture:** four people drawn in frames: a student with a backpack, a teacher at a board, an engineer
-with a laptop, a speaker at a podium.
+**Picture:** a speaker at a podium is drawn first, then the three promises as they are spoken, then a student
+with a backpack, a teacher at a board and an engineer with a laptop.
 
 **Say:**
 > Saigai gives Deaf presenters independence:
@@ -133,7 +135,7 @@ with a laptop, a speaker at a podium.
 
 ---
 
-## 8. Close (2:37–2:48) — whiteboard and logo
+## 8. Close (2:42–2:53) — whiteboard and logo
 
 **Picture:** the hand cuts சை into the purple fist to make the Saigai logo, writes the name and link, and a QR code
 appears.
@@ -146,12 +148,13 @@ appears.
 
 ---
 
-## End card (2:48–2:52, silent)
+## End card (2:53–2:57, music only)
 
 ASL footage: Tyler Hetu, "Deaf culture intro", CC BY 3.0, via Wikimedia Commons.
 Illustrated people: Open Peeps by Pablo Stanley, CC0.
 Hand photo: Kelly Sikkema, "Design work", CC0, via Wikimedia Commons.
-Music: [track, artist, source and license; add it to the end card once chosen].
+Music: "Inspired" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+Narration: Google Gemini text-to-speech.
 Code: github.com/MettaSurendhar/saigai
 
 ---
@@ -162,4 +165,4 @@ Code: github.com/MettaSurendhar/saigai
   speaks in scene 5, and rises a little for the close.
 - All recognition shown is real IRIS output from the live site; no result is staged. The
   footage is shortened, and the original ASL clip is laid back over the camera area for smooth motion.
-- Captions (burned in and as `.srt`) are made from your actual recording.
+- Captions sit in a strip below the picture, so they cover nothing, and are also saved as `.srt`.
