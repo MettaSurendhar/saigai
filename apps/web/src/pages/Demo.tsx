@@ -29,7 +29,7 @@ export function Demo() {
   function toggleSound() {
     const el = voice.current;
     if (!sound && el) {
-      // Phones only allow sound that starts from a tap: start on a silent part of the recording.
+      // Phones only allow sound that starts from a tap: this unlocks it, and useMediaSync stops it again unless a line is due.
       el.currentTime = 1.2;
       void el.play().catch(() => undefined);
     }
