@@ -11,8 +11,8 @@ Total speech: about 390 words, about 2 minutes 45 seconds with the Seigai voice 
 
 ## 1. Hook (0:00–0:12) — whiteboard
 
-**Picture:** a stage drawn in marker. A presenter signs. Next to them, a speech bubble fills with
-words — but it comes from a different person at the side.
+**Picture:** a stage with curtains and an audience. A Deaf presenter signs at the podium; an
+interpreter speaks into a microphone. The presenter's face turns worried and a question mark appears.
 
 **Say:**
 > A Deaf presenter has something brilliant to say.
@@ -25,11 +25,11 @@ words — but it comes from a different person at the side.
 
 ---
 
-## 2. The problem (0:12–0:40) — whiteboard, one doodle per line
+## 2. The problem (0:12–0:39) — whiteboard, one doodle per line
 
-**Picture:** a presenter and an interpreter. Each problem appears as a small drawing and a word:
-a clock (lag), "Kafka → coffee" (names), a joke with a late laugh, a flat line (tone), a calendar
-with a price tag (booking), a closed eye (can't check).
+**Picture:** six hand-drawn cards: presenter, clock, interpreter (late); a Kafka book turning into
+coffee (names); a laugh the audience misses (jokes); "Wow!!" becoming "wow." (feeling); a full
+calendar and a price tag (booking); a worried presenter and an unreadable bubble (no way to check).
 
 **Say:**
 > Today, most Deaf presenters rely on an interpreter to voice them.
@@ -41,11 +41,12 @@ with a price tag (booking), a closed eye (can't check).
 > Interpreters are scarce, must be booked, and cost money.
 > And the presenter has no way to check what is being said in their name.
 
-**On screen:** Lag · Misheard names · Late jokes · Flat tone · Hard to book · No control
+**On screen:** It comes late · Names get misheard · Jokes land late · The feeling gets lost · Hard to
+book, and costly · No way to check
 
 ---
 
-## 3. What Seigai does (0:40–0:55) — whiteboard, four steps
+## 3. What Seigai does (0:39–0:55) — whiteboard, four steps
 
 **Picture:** a flow drawn left to right: hands signing → camera → "Seigai" (fixing a word) → a
 speaker with sound waves → a phone with captions, and an arrow back with a question mark.
@@ -61,50 +62,47 @@ speaker with sound waves → a phone with captions, and an arrow back with a que
 
 ---
 
-## 4. Rehearse (0:55–1:25) — real app footage
+## 4. Rehearse (0:55–1:24) — real app footage
 
-**Picture:** Talks page → "Deaf culture" talk → Rehearse. Slides on the left, the camera with the
-signer in the middle. Terms tab: "Suggest from slides" adds terms. A take: IRIS's text appears;
-one word is corrected; a rule appears under Learned.
+**Picture:** homepage → Rehearse. "Suggest from slides" adds three terms. A real take: IRIS's text
+appears while he signs, then the result card shows what IRIS heard and what Live will say. Seigai
+added the missing "It" (underlined).
 
 **Say:**
 > First, rehearse.
 > Add your slides, and Seigai picks up the names and terms you'll use.
-> Sign a practice take, and see exactly what IRIS heard.
-> If a word comes out wrong, fix it once —
-> Seigai learns it, and gets it right every time after that.
+> Sign a practice take, and see exactly what IRIS heard,
+> next to what Seigai will say.
+> If a word is still wrong, correct it once, and Seigai remembers it.
 
-**On screen:** "Rehearse: fix it once, right every time"
+**On screen:** "Before the talk: rehearse"
 
 ---
 
-## 5. Live (1:25–2:05) — real app footage, laptop and phone side by side
+## 5. Live (1:24–1:57) — real app footage, one screen at a time
 
-**Picture:** the presenter's Live console (camera with the signer, lines appearing, a fixed word
-highlighted) next to a phone showing large captions with sound on. Then Hold is pressed: the
-console turns amber, the phone goes quiet.
+**Picture:** the room code, then a phone joining. Then only the presenter's screen, while he signs and
+the English appears beside him. Then only the phone, with the same words. Hold is not shown.
 
-**Say:**
+**Say (1:24–1:38, before the first line is spoken):**
 > Then go live.
-> Your audience joins with a QR code, and listens on their own phones — or through the room's
-> speakers.
-> As you sign, every line appears on your screen before it's spoken,
-> so you can drop a line, or hold your voice, at any moment.
+> Your audience scans a code and listens on their own phones, or through the room's speakers.
+> As you sign, every line appears on your screen before it is spoken.
 
-**Then stop talking for about 12 seconds.** The room hears Seigai's own voice speak the signer's
-words, with captions on the phone.
+**Stop talking from 1:38 to 1:57.** Seigai's own voice says "What is Deaf culture?" at 1:39 and
+"It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:51.
+Between them (1:41–1:50) you may say one short line:
+> If a line is wrong, drop it before anyone hears it.
 
-**Say (after the gap):**
-> That's the presenter's voice — in their control.
-
-**On screen:** "Real recognition — IRIS 5 by Sign-Speak" and the footage credit (see the end).
+**On screen:** "On stage: the presenter signs", then "They hear the voice and read every word."
 
 ---
 
-## 6. Questions (2:05–2:25) — real app footage
+## 6. Questions (1:57–2:17) — real app footage
 
-**Picture:** the phone: "Raise hand to ask" → "Your turn" → hold to talk; the spoken question
-appears word by word. The presenter's console: a "New question" banner with the text.
+**Picture:** the phone: raise hand, then the spoken question appears word by word. Then the
+presenter's screen, with the question as text. Nobody signs while the question is asked.
+The asker's voice is heard from 2:03 to 2:08, so speak before and after it.
 
 **Say:**
 > And when the audience has a question,
@@ -112,14 +110,14 @@ appears word by word. The presenter's console: a "New question" banner with the 
 > The question appears on the presenter's screen as live captions —
 > so the conversation flows both ways.
 
-**On screen:** "Questions come back as captions"
+**On screen:** "Raise a hand, and just ask.", then "On stage: the presenter reads the question"
 
 ---
 
-## 7. Impact (2:25–2:45) — whiteboard
+## 7. Impact (2:17–2:35) — whiteboard
 
-**Picture:** many small stages and classrooms light up on a map; a student, a teacher, an
-engineer, a speaker — each with a phone and a voice.
+**Picture:** four people drawn in frames: a student with a backpack, a teacher at a board, an engineer
+with a laptop, a speaker at a podium.
 
 **Say:**
 > Seigai gives Deaf presenters independence:
@@ -131,9 +129,9 @@ engineer, a speaker — each with a phone and a voice.
 
 ---
 
-## 8. Close (2:45–2:55) — whiteboard and logo
+## 8. Close (2:35–2:45) — whiteboard and logo
 
-**Picture:** the Seigai hand logo is drawn; the link writes itself underneath.
+**Picture:** the hand writes சை, it becomes the fist logo, and the link is written underneath.
 
 **Say:**
 > Seigai is live now, and free to try.
@@ -143,10 +141,11 @@ engineer, a speaker — each with a phone and a voice.
 
 ---
 
-## End card (2:55–3:00, silent)
+## End card (2:45–2:49, silent)
 
 ASL footage: Tyler Hetu, "Deaf culture intro", CC BY 3.0, via Wikimedia Commons.
-Music: [track, artist, source and license].
+Illustrated people: Open Peeps by Pablo Stanley, CC0.
+Music: [track, artist, source and license; add it to the end card once chosen].
 Code: github.com/MettaSurendhar/seigai
 
 ---
@@ -155,7 +154,6 @@ Code: github.com/MettaSurendhar/seigai
 
 - Music starts soft under the hook, stays low under the voice, drops further while Seigai's voice
   speaks in scene 5, and rises a little for the close.
-- All recognition shown is real IRIS output from the live site; no result is staged. If the
-  rehearsal takes contain no genuine misrecognition, scene 4 shows a correction to a slide term
-  instead of inventing an error.
+- All recognition shown is real IRIS output from the live site; no result is staged. The
+  footage is shortened, and the original ASL clip is laid back over the camera area for smooth motion.
 - Captions (burned in and as `.srt`) are made from your actual recording.
