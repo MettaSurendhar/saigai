@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PresentationSummary } from "@signstage/shared";
 import { Hero } from "../components/home/Hero";
+import { HowItWorks } from "../components/home/HowItWorks";
 import { NewPresentation } from "../components/NewPresentation";
 import { PresentationCard } from "../components/PresentationCard";
 import { PrivacyNote } from "../components/PrivacyNote";
@@ -68,10 +69,11 @@ export function Home() {
       </AppBar>
       <main id="main">
         <Hero demoId={(talks?.find((t) => t.title === "Demo talk") ?? talks?.[0])?.id} />
-        <div className="mx-auto max-w-[1176px] px-4 pt-12 pb-16 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
           <PrivacyNote />
-          <section aria-labelledby="talks-title">
-            <div className="mb-3 flex items-baseline justify-between gap-4">
+          <HowItWorks />
+          <section aria-labelledby="talks-title" className="mt-14">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="talks-title" className="home-h2">Your talks</h2>
               {talks && <span className="text-sm text-muted">{talks.length === 1 ? "1 talk" : `${talks.length} talks`}, saved for this browser</span>}
             </div>

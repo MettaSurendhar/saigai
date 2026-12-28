@@ -11,11 +11,12 @@
 - **Logo**: the joined Tamil syllable சை carved into a closed fist, the ASL handshape for S
   (`LogoMark.tsx`, 32 px and up). The favicon (`public/favicon.svg`) keeps the same outline with only
   the knuckles and thumb, so it stays clear at 16 px.
-- **Home**: centred on a pale dotted ground (`styles/home.css`): the promise, a round button into the
-  demo talk, a three-step How it works card, New talk, a room code box, then talks in two columns.
-  The button loops between the logo and the real ASL S handshape. The loop and the steps share one
-  pause button and stay still with reduced motion. This page and the name "Seigai" use Anek Tamil;
-  the rest of the app and all captions keep Atkinson Hyperlegible Next.
+- **Home**: "You sign. (logo) They hear." with soft ripples spreading from the logo
+  (`styles/home.css`), then the demo talk, New talk, a room code box, How it works and talks in two
+  columns. The solid fist never leaves: inside it சை is written and unwritten, then the outline of a
+  real fist (ASL S) is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`) with a pause button; with
+  reduced motion it is the plain logo. This page and the name "Seigai" use Lexend; the rest of the
+  app and all captions keep Atkinson Hyperlegible Next.
 - **Theme**: light or dark per device (sun/moon in every top bar; in Settings on phones), applied
   before first paint.
 - **Layouts**: Live = camera and composer | transcript and questions rail (stacks on phones);
