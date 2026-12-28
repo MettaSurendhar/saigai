@@ -7,7 +7,7 @@ export type VoiceQueueDeps = {
   /** Presenter: a line changed status. */
   onLine: (line: Line) => void;
   /** Audience: play this line now (they queue it locally). */
-  onPlay: (line: Line, mp3: Buffer) => void;
+  onPlay: (line: Line, mp3: Buffer, rate: number) => void;
   /** Audience: stop all audio at once. */
   onStop: () => void;
   onError: (code: string, message: string) => void;
@@ -26,6 +26,13 @@ type Entry = {
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const MAX_LINES = 300;
+const MAX_RATE = 1.3;
+
+/** Speaks a little faster while behind (after a hold, or a burst of lines) until the voice is live again. */
+export function catchUpRate(rate: number, lateMs: number): number {
+  const boost = lateMs > 5000 ? 1.3 : lateMs > 1500 ? 1.15 : 1;
+  return Math.max(rate, Math.min(MAX_RATE, rate * boost));
+}
 
 /**
  * Per-room voice queue (docs/04 §5): send delay, hold (queue or drop), strict
@@ -37,7 +44,10 @@ export class VoiceQueue {
   private hold = false;
   private entries: Entry[] = [];
   private held: Entry[] = [];
+  /** Send delays, in arrival order. */
   private chain: Promise<void> = Promise.resolve();
+  /** What goes out to the audience, one at a time. Held lines join it the moment hold ends. */
+  private out: Promise<void> = Promise.resolve();
   /** When the audience will have finished everything sent so far. */
   private playheadEnd = 0;
   private readonly now: () => number;
@@ -108,7 +118,8 @@ export class VoiceQueue {
     }
     const release = this.held.sort((a, b) => a.line.createdAt - b.line.createdAt);
     this.held = [];
-    this.chain = this.chain.then(async () => {
+    // Not behind `chain`: a newer line still in its send delay must not go first.
+    this.out = this.out.then(async () => {
       for (const entry of release) if (entry.line.status === "held") await this.release(entry);
     });
   }
@@ -120,15 +131,17 @@ export class VoiceQueue {
   }
 
   /** Waits until every queued line is handled (tests). */
-  idle(): Promise<void> {
-    return this.chain;
+  async idle(): Promise<void> {
+    await this.chain;
+    await this.out;
   }
 
   private async process(entry: Entry): Promise<void> {
     await entry.delay;
     if (entry.line.status === "dropped") return;
     if (this.hold) return this.park(entry);
-    await this.release(entry);
+    this.out = this.out.then(() => this.release(entry));
+    await this.out;
   }
 
   private park(entry: Entry): void {
@@ -146,11 +159,13 @@ export class VoiceQueue {
 
     const now = this.now();
     const start = Math.max(now, this.playheadEnd);
-    const end = start + speech.durationMs / this.deps.rate();
+    // delayMs is when people hear the line, so a replay after a hold counts in full.
+    entry.line.delayMs = Math.round(start - entry.line.createdAt);
+    const rate = catchUpRate(this.deps.rate(), entry.line.delayMs - this.sendDelayMs);
+    const end = start + speech.durationMs / rate;
     this.playheadEnd = end;
     entry.endAt = end;
-    entry.line.delayMs ??= now - entry.line.createdAt;
-    this.deps.onPlay({ ...entry.line }, speech.mp3);
+    this.deps.onPlay({ ...entry.line }, speech.mp3, rate);
     const at = (ms: number, status: LineStatus) =>
       entry.timers.push(setTimeout(() => this.setStatus(entry, status), Math.max(0, ms - now)));
     if (start <= now) this.setStatus(entry, "speaking");

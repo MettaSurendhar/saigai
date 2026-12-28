@@ -22,7 +22,7 @@ export function useRoomSpeaker(socketRef: RefObject<SignStageSocket | null>, ena
   useEffect(() => {
     const socket = socketRef.current;
     if (!socket || !enabled) return;
-    const play = (p: { lineId: string; audioUrl?: string }) => p.audioUrl && player.enqueue(p.lineId, p.audioUrl);
+    const play = (p: { lineId: string; audioUrl?: string; rate?: number }) => p.audioUrl && player.enqueue(p.lineId, p.audioUrl, p.rate);
     const stop = () => player.stop();
     socket.on("voice:play", play);
     socket.on("voice:stop", stop);

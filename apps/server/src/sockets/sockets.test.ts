@@ -8,13 +8,14 @@ import type { AudienceJoinAck, PresenterJoinAck } from "@signstage/shared";
 import { createApp } from "../app";
 import { AudioStore } from "../audio/audioStore";
 import { parseConfig } from "../config";
+import type { LlmOptions } from "../pipeline/fixLine";
 import { RoomHub } from "../rooms/roomHub";
 import { createMockServices } from "../signspeak";
 import { JsonStore } from "../store/jsonStore";
 import { samplePresentation, tempDir } from "../store/testing";
 import { attachSockets } from "./index";
 
-async function start() {
+async function start(llm?: LlmOptions) {
   vi.spyOn(console, "log").mockImplementation(() => undefined);
   const config = parseConfig({ PRESENTER_PASSCODE: "stage", DEFAULT_SEND_DELAY_MS: "100" });
   const store = new JsonStore(path.join(await tempDir(), "data"));
@@ -23,7 +24,7 @@ async function start() {
   const audio = new AudioStore();
   const signSpeak = createMockServices();
   const server = createServer(createApp({ config, store, signSpeak, hub, audio }));
-  const io = attachSockets(server, { hub, store, config, signSpeak, audio });
+  const io = attachSockets(server, { hub, store, config, signSpeak, audio, llm });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -85,6 +86,21 @@ describe("rooms over Socket.IO", () => {
     presenter.emit("voice:hold", { hold: true, mode: "queue" });
     await stop;
     expect((await state).hold).toBe(true);
+  });
+
+  it("speaks lines in the order they were signed, even when the AI step is slower for the first", async () => {
+    const slow = { fix: async ({ text }: { text: string }) => (await new Promise((r) => setTimeout(r, 80)), text) };
+    const { client } = await start({ fixer: slow, timeoutMs: 700 });
+    const presenter = await client();
+    const joined = (await presenter.emitWithAck("presenter:join", { presentationId: "demo-talk", passcode: "stage" })) as Extract<PresenterJoinAck, { ok: true }>;
+    const listener = await client();
+    await listener.emitWithAck("audience:join", { roomCode: joined.roomCode });
+    const played: string[] = [];
+    const both = new Promise<void>((resolve) => listener.on("voice:play", (p: { lineId: string }) => void (played.push(p.lineId), played.length === 2 && resolve())));
+    presenter.emit("line:final", { id: "first", rawText: "includes beliefs and values", slideIndex: 0 }); // lower case: goes to the AI
+    presenter.emit("line:final", { id: "second", rawText: "This is a good day.", slideIndex: 0 }); // spoken as it is
+    await both;
+    expect(played).toEqual(["first", "second"]);
   });
 
   it("rejects a wrong passcode, unknown rooms and presenter events from listeners", async () => {

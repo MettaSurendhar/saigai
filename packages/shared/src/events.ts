@@ -101,6 +101,8 @@ export const serverToAudience = {
       audioUrl: z.string().optional(),
       audioBase64: z.string().optional(),
       mime: z.literal("audio/mpeg"),
+      /** Speed for this line: faster than the chosen speed while the voice catches up. */
+      rate: z.number().positive().optional(),
     })
     .refine((p) => Boolean(p.audioUrl) !== Boolean(p.audioBase64), {
       message: "Send exactly one of audioUrl or audioBase64",

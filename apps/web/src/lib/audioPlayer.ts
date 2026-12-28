@@ -36,7 +36,7 @@ export class AudioPlayer {
   volume = 1;
   /** The presenter's chosen speed. */
   rate = 1;
-  private queue: { lineId: string; url: string }[] = [];
+  private queue: { lineId: string; url: string; rate?: number }[] = [];
   private playing?: string;
   private blocked = false;
   private readonly audio: AudioLike;
@@ -63,8 +63,9 @@ export class AudioPlayer {
     }
   }
 
-  enqueue(lineId: string, url: string): void {
-    this.queue.push({ lineId, url });
+  /** `rate`: the speed the server planned for this line, so both agree on when it ends. */
+  enqueue(lineId: string, url: string, rate?: number): void {
+    this.queue.push({ lineId, url, rate });
     if (!this.playing) void this.next();
     else this.notify();
   }
@@ -123,7 +124,7 @@ export class AudioPlayer {
     this.audio.onerror = () => void this.next();
     this.audio.src = item.url;
     this.audio.volume = this.volume;
-    this.audio.playbackRate = this.currentRate();
+    this.audio.playbackRate = Math.max(item.rate ?? 0, this.currentRate());
     try {
       await this.audio.play();
       if (this.blocked) {

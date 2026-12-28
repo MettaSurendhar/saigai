@@ -45,6 +45,16 @@ describe("AudioPlayer", () => {
     expect(states.at(-1)).toMatchObject({ playingLineId: undefined, backlog: 0 });
   });
 
+  it("plays a late line at the speed the server planned for it", async () => {
+    const { audio, player } = setup();
+    player.enqueue("a", "/a.mp3", 1.3);
+    player.enqueue("b", "/b.mp3", 1);
+    await tick();
+    audio.end();
+    await tick();
+    expect(audio.rates).toEqual([1.3, 1]);
+  });
+
   it("stop silences and clears the queue", async () => {
     const { audio, player, states } = setup();
     player.enqueue("a", "/a.mp3");

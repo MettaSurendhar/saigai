@@ -73,7 +73,7 @@ export function useAudienceRoom(roomCode: string) {
       let roomSpeakers = false;
       socket.on("voice:play", (p) => {
         // Room speakers mode: the presenter's device plays; phones show captions only.
-        if (!silent && !roomSpeakers && p.audioUrl) audio.enqueue(p.lineId, p.audioUrl);
+        if (!silent && !roomSpeakers && p.audioUrl) audio.enqueue(p.lineId, p.audioUrl, p.rate);
       });
       socket.on("caption", addCaption);
       socket.on("voice:stop", () => audio.stop());

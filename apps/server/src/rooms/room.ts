@@ -26,6 +26,7 @@ export class Room {
   activeAskerId?: string;
   readonly queue: VoiceQueue;
   private presentationLoadedAt = 0;
+  private lastLine: Promise<unknown> = Promise.resolve();
 
   constructor(
     readonly code: string,
@@ -65,6 +66,13 @@ export class Room {
   refresh(presentation: Presentation): void {
     this.presentation = presentation;
     this.presentationLoadedAt = Date.now();
+  }
+
+  /** Calls `use` with each result in the order the work was handed in, whichever finishes first. */
+  async inOrder<T>(work: Promise<T>, use: (result: T) => void): Promise<void> {
+    const mine = Promise.allSettled([this.lastLine, work]).then(async () => use(await work));
+    this.lastLine = mine;
+    await mine;
   }
 
   addCaption(lineId: string, text: string): void {

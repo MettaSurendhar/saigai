@@ -31,9 +31,9 @@ function queueDeps(ctx: SocketContext, code: string): VoiceQueueDeps {
       return { mp3, durationMs: mp3DurationMs(mp3) };
     },
     onLine: (line) => io.to(presenterChannel(code)).emit("line:update", line),
-    onPlay: (line, mp3) => {
+    onPlay: (line, mp3, rate) => {
       const audioUrl = `/api/audio/${audio.put(mp3)}`;
-      const play = { lineId: line.id, text: line.text, audioUrl, mime: "audio/mpeg" as const };
+      const play = { lineId: line.id, text: line.text, audioUrl, mime: "audio/mpeg" as const, rate };
       io.to(audienceChannel(code)).emit("voice:play", play);
       // Room speakers: the presenter's device is the one that plays to the venue.
       if (room()?.audienceMode === "room") io.to(presenterChannel(code)).emit("voice:play", play);
@@ -103,14 +103,20 @@ export function registerPresenter(ctx: SocketContext, socket: SignStageSocket): 
   on(socket, "line:final", presenterToServer["line:final"], async ({ id, rawText, slideIndex, confidence }) => {
     const room = ownRoom();
     if (!room || room.status !== "live" || room.queue.has(id)) return;
-    if (room.isStale(PRESENTATION_MAX_AGE_MS)) {
-      const fresh = await store.get(room.presentation.id);
-      if (fresh) room.refresh(fresh);
-    }
-    const previous = room.captions.slice(-2).map((c) => c.text);
-    const fixed = await fixLine(rawText, room.presentation, slideIndex, ctx.llm, previous);
-    if (room.queue.has(id)) return; // the same line arrived twice while the AI step ran
-    room.queue.add({ id, rawText, text: fixed.text, changes: fixed.changes, slideIndex, confidence, createdAt: Date.now() });
+    const createdAt = Date.now();
+    const fix = async () => {
+      if (room.isStale(PRESENTATION_MAX_AGE_MS)) {
+        const fresh = await store.get(room.presentation.id);
+        if (fresh) room.refresh(fresh);
+      }
+      const previous = room.captions.slice(-2).map((c) => c.text);
+      return fixLine(rawText, room.presentation, slideIndex, ctx.llm, previous);
+    };
+    // Lines are fixed side by side but queued as signed: a quick fix must not overtake a slow one.
+    await room.inOrder(fix(), (fixed) => {
+      if (room.queue.has(id)) return; // the same line arrived twice while the AI step ran
+      room.queue.add({ id, rawText, text: fixed.text, changes: fixed.changes, slideIndex, confidence, createdAt });
+    });
   });
 
   on(socket, "line:drop", presenterToServer["line:drop"], ({ id }) => {

@@ -123,6 +123,10 @@ casing-only edits create nothing; "the" → "a" creates nothing.
      duration (or when the first audience device reports `voice:ended`).
 - Hold pressed → broadcast `voice:stop` immediately (audience stops current audio and clears
   its local queue).
+- Hold released → held lines go out at once, before any newer line still in its send delay.
+- Catching up: the server sends a `rate` with each `voice:play`. A line heard over 1.5 s late plays
+  15% faster, over 5 s late 30% faster (never above 1.3x), until the voice is live again. The delay
+  shown to the presenter is when people hear the line, not when it is sent.
 - Audience player (`audioPlayer.ts`): FIFO queue; plays one line at a time; applies
   `playbackRate = voice.rate`; if the backlog exceeds 3 lines, increase rate by 10% up to 1.3 to
   catch up; requires a user tap to unlock audio on iOS/Android.
