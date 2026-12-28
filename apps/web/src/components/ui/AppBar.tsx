@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
+import { LogoMark } from "./LogoMark";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Logo({ to = "/" }: { to?: string }) {
+export function Logo({ to = "/", compact = false }: { to?: string; compact?: boolean }) {
   return (
     <Link to={to} className="inline-flex items-center gap-2.5 text-lg font-extrabold text-heading">
-      <span className="logo-mark"><Icon name="sign" /></span>
-      <span className="max-sm:sr-only">Seigai</span>
+      <LogoMark />
+      <span className={`font-display text-[26px] leading-none ${compact ? "max-sm:sr-only" : ""}`}>Seigai</span>
     </Link>
   );
 }
@@ -17,7 +18,7 @@ export function AppBar({ crumbs, children, start }: { crumbs?: ReactNode; childr
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1480px] items-center gap-3 px-4 sm:gap-4 sm:px-6">
-        {start ?? <Logo />}
+        {start ?? <Logo compact={!!crumbs} />}
         {crumbs && (
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-muted">
             <Icon name="chev-r" className="max-sm:hidden" />

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "../ui/Icon";
+import { LogoMark } from "../ui/LogoMark";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 type Props = { roomCode: string; joining: boolean; error: string; onJoin: (nickname: string, roomDevice: boolean) => void };
@@ -11,7 +12,7 @@ export function JoinForm({ roomCode, joining, error, onJoin }: Props) {
     <div className="relative grid min-h-dvh place-items-center px-4 py-10" style={{ background: "radial-gradient(800px 420px at 50% -80px, var(--p4), transparent 70%), var(--bg)" }}>
       <div className="absolute top-4 right-4"><ThemeToggle /></div>
       <main id="main" className="w-full max-w-[420px]">
-        <div className="mb-6 flex items-center justify-center gap-2.5 text-xl font-extrabold text-heading"><span className="logo-mark"><Icon name="sign" /></span>Seigai</div>
+        <div className="mb-6 flex items-center justify-center gap-2.5 text-xl font-extrabold text-heading"><LogoMark />Seigai</div>
         <form onSubmit={submit} className="card grid gap-5 p-6 sm:p-8">
           <div>
             <h1 className="text-[26px] font-bold">Join the talk</h1>

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PresentationSummary } from "@signstage/shared";
-import { NewPresentation } from "../components/NewPresentation";
+import { Hero } from "../components/home/Hero";
+import { HowItWorks } from "../components/home/HowItWorks";
+import { PresentationCard } from "../components/PresentationCard";
 import { PrivacyNote } from "../components/PrivacyNote";
 import { ConfirmDialog } from "../components/talks/ConfirmDialog";
-import { TalkActions } from "../components/talks/TalkActions";
 import { AppBar } from "../components/ui/AppBar";
 import { SessionBadges } from "../components/ui/Badges";
 import { Icon } from "../components/ui/Icon";
@@ -13,14 +14,8 @@ import { ApiError, listPresentations, passcode } from "../lib/api";
 import { deletePresentation } from "../lib/presentationApi";
 import { useTitle } from "../lib/useTitle";
 
-const edited = (iso: string) => {
-  const d = new Date(iso);
-  const today = new Date().toDateString() === d.toDateString();
-  return today ? `Today, ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : d.toLocaleDateString([], { month: "short", day: "numeric" });
-};
-
 export function Home() {
-  useTitle("Talks");
+  useTitle("");
   const [talks, setTalks] = useState<PresentationSummary[]>();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -60,7 +55,7 @@ export function Home() {
   }
 
   return (
-    <div className="page-glow min-h-dvh">
+    <div className="min-h-dvh">
       <AppBar>
         <SessionBadges />
         {team && <Link to="/usage" className="btn btn-ghost">Usage</Link>}
@@ -71,51 +66,29 @@ export function Home() {
           </button>
         )}
       </AppBar>
-      <main id="main" className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
-        <PrivacyNote />
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-[30px] font-bold">Talks</h1>
-            <p className="mt-1 text-muted">Rehearse a talk once so names come out right, then go live.</p>
-          </div>
-          <NewPresentation />
+      <main id="main">
+        <Hero demoId={(talks?.find((t) => t.title === "Demo talk") ?? talks?.[0])?.id} />
+        <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
+          <PrivacyNote />
+          <section aria-labelledby="talks-title">
+            <h2 id="talks-title" className="mb-4 font-display text-4xl font-bold">Your talks</h2>
+            {error ? (
+              <div role="alert" className="card flex flex-wrap items-center gap-3 p-4">
+                <Icon name="alert" className="text-danger" /><span className="font-semibold">{error}</span>
+                <button type="button" className="btn ml-auto" onClick={() => { setError(""); setAttempt((n) => n + 1); }}>Try again</button>
+              </div>
+            ) : !talks ? (
+              <p role="status" className="text-muted">Loading talks…</p>
+            ) : talks.length === 0 ? (
+              <p className="card p-8 text-center text-muted">No talks yet. Create one with New talk, then add your slides.</p>
+            ) : (
+              <ul className="grid gap-4">
+                {talks.map((t) => <PresentationCard key={t.id} talk={t} onDelete={setDeleting} />)}
+              </ul>
+            )}
+          </section>
+          <HowItWorks />
         </div>
-
-        {error ? (
-          <div role="alert" className="card flex flex-wrap items-center gap-3 p-4">
-            <Icon name="alert" className="text-danger" /><span className="font-semibold">{error}</span>
-            <button type="button" className="btn ml-auto" onClick={() => { setError(""); setAttempt((n) => n + 1); }}>Try again</button>
-          </div>
-        ) : !talks ? (
-          <p role="status" className="text-muted">Loading talks…</p>
-        ) : talks.length === 0 ? (
-          <div className="card grid place-items-center gap-2 p-10 text-center">
-            <h2 className="text-xl font-bold">No talks yet</h2>
-            <p className="text-muted">Create one with New talk, then add your slides.</p>
-          </div>
-        ) : (
-          <div className="card overflow-visible">
-            <div className="hidden grid-cols-[minmax(0,1fr)_80px_100px_140px_272px] gap-4 rounded-t-[14px] bg-plum-2 px-5 py-2.5 text-[13px] font-bold text-plum-11 lg:grid">
-              <span>Talk</span><span>Slides</span><span>Learned</span><span>Edited</span><span className="sr-only">Actions</span>
-            </div>
-            <ul>
-              {talks.map((t) => (
-                <li key={t.id} className="grid gap-3 border-t border-line px-4 py-4 first:border-t-0 lg:grid-cols-[minmax(0,1fr)_80px_100px_140px_272px] lg:items-center lg:gap-4 lg:px-5 lg:first:border-t">
-                  <div className="min-w-0">
-                    <b className="block truncate text-heading">{t.title}</b>
-                    <span className="text-sm text-muted lg:hidden">
-                      {t.slideCount === 1 ? "1 slide" : `${t.slideCount} slides`}, {t.dictionarySize === 1 ? "1 rule" : `${t.dictionarySize} rules`}, {edited(t.updatedAt)}
-                    </span>
-                  </div>
-                  <span className="max-lg:hidden">{t.slideCount || <span className="text-muted">None</span>}</span>
-                  <span className="max-lg:hidden">{t.dictionarySize ? (t.dictionarySize === 1 ? "1 rule" : `${t.dictionarySize} rules`) : <span className="text-muted">None</span>}</span>
-                  <span className="text-muted max-lg:hidden">{edited(t.updatedAt)}</span>
-                  <TalkActions talk={t} onDelete={setDeleting} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </main>
       {deleting && (
         <ConfirmDialog

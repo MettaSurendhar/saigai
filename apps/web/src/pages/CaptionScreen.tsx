@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Icon } from "../components/ui/Icon";
+import { LogoMark } from "../components/ui/LogoMark";
 import { QrCode } from "../components/ui/QrCode";
 import { ThemeToggle } from "../components/ui/ThemeToggle";
 import { useAudienceRoom } from "../lib/useAudienceRoom";
@@ -27,7 +27,7 @@ export function CaptionScreen() {
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr_auto]" style={{ background: "radial-gradient(1200px 500px at 70% 120%, var(--p3), transparent 70%), var(--bg)" }}>
       <header className="flex items-center gap-3.5 px-6 py-5 sm:px-12">
-        <span className="logo-mark"><Icon name="sign" /></span>
+        <LogoMark />
         <h1 className="truncate text-[22px] font-bold">{s?.title ?? "Connecting…"}</h1>
         {s && (() => {
           const [label, style] = s.status === "ended" ? ["Ended", ""] : !s.presenting ? ["Starting soon", ""] : s.hold ? ["Paused", "badge-hold"] : ["Live", "badge-live"];

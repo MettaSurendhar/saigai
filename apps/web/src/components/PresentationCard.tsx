@@ -1,29 +1,31 @@
-import { Link } from "react-router-dom";
 import type { PresentationSummary } from "@signstage/shared";
+import { TalkActions } from "./talks/TalkActions";
+import { Icon } from "./ui/Icon";
 
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+const edited = (iso: string) => {
+  const d = new Date(iso);
+  const today = new Date().toDateString() === d.toDateString();
+  return today ? `today, ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : d.toLocaleDateString([], { month: "short", day: "numeric" });
+};
 
-export function PresentationCard({ presentation }: { presentation: PresentationSummary }) {
-  const { id, title, slideCount, dictionarySize, updatedAt } = presentation;
+function Ready({ done, children }: { done: boolean; children: string }) {
+  return <li className={`flex items-center gap-1.5 ${done ? "text-ink" : "text-muted"}`}><Icon name={done ? "check" : "plus"} size={16} className={done ? "text-plum-9" : ""} />{children}</li>;
+}
+
+/** One talk on the home page: what is ready, and the next steps. */
+export function PresentationCard({ talk, onDelete }: { talk: PresentationSummary; onDelete: (talk: PresentationSummary) => void }) {
+  const { title, slideCount, dictionarySize, updatedAt } = talk;
   return (
-    <li className="flex flex-wrap items-center justify-between gap-5 rounded-xl border-2 border-stone-300 bg-white p-6 dark:border-stone-700 dark:bg-stone-900">
-      <div>
-        <h2 className="text-2xl font-semibold">{title}</h2>
-        <p className="mt-1 text-stone-700 dark:text-stone-300">
-          {count(slideCount, "slide", "slides")},{" "}
-          {count(dictionarySize, "dictionary rule", "dictionary rules")}. Last edited{" "}
-          <time dateTime={updatedAt}>{dateFormat.format(new Date(updatedAt))}</time>
-        </p>
+    <li className="card flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-[22px] p-5 sm:p-6">
+      <div className="min-w-0 max-sm:w-full sm:flex-1">
+        <h3 className="truncate text-2xl font-bold">{title}</h3>
+        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-base">
+          <Ready done={slideCount > 0}>{slideCount ? `${slideCount} ${slideCount === 1 ? "slide" : "slides"}` : "Add slides"}</Ready>
+          <Ready done={dictionarySize > 0}>{dictionarySize ? `${dictionarySize} ${dictionarySize === 1 ? "fix" : "fixes"} learned` : "Rehearse once"}</Ready>
+          <li className="text-muted">Edited {edited(updatedAt)}</li>
+        </ul>
       </div>
-      <div className="flex gap-3">
-        <Link to={`/p/${id}/rehearse`} aria-label={`Rehearse ${title}`} className="btn">
-          Rehearse
-        </Link>
-        <Link to={`/p/${id}/live`} aria-label={`Go live with ${title}`} className="btn btn-primary">
-          Go live
-        </Link>
-      </div>
+      <div className="max-sm:w-full"><TalkActions talk={talk} onDelete={onDelete} /></div>
     </li>
   );
 }
