@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Audience } from "./pages/Audience";
 import { NotFound } from "./pages/NotFound";
+import { PageError } from "./pages/PageError";
 
 // Presenter pages load on demand, so phones joining as audience download less.
 const Rehearse = lazy(() => import("./pages/Rehearse").then((m) => ({ default: m.Rehearse })));
@@ -19,6 +20,7 @@ const loading = (page: ReactNode) => <Suspense fallback={<p role="status">Loadin
 export const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <PageError />,
     children: [
       { path: "/", element: loading(<Home />) },
       { path: "/p/:id/rehearse", element: loading(<Rehearse />) },
