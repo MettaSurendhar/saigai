@@ -18,6 +18,8 @@ async function startApp(withWeb = false) {
   if (withWeb) {
     await mkdir(webDir);
     await writeFile(path.join(webDir, "index.html"), "<p>web app</p>");
+    await mkdir(path.join(webDir, "assets"));
+    await writeFile(path.join(webDir, "assets", "Live-abc.js"), "export {}");
   }
   const config = parseConfig({ PRESENTER_PASSCODE: "stage 100% ✋", ADMIN_PASSCODE: "admin" });
   const server = createServer(createApp({ config, store, webDir, signSpeak: createMockServices() })).listen(0, "127.0.0.1");
@@ -38,6 +40,15 @@ describe("HTTP API", () => {
     expect(await res.json()).toEqual({ ok: true, mock: true, ai: false });
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("permissions-policy")).toContain("camera=(self)");
+  });
+
+  it("keeps built files cached, and says 404 (not the web app) for files of an older version", async () => {
+    const get = await startApp(true);
+    const found = await get("/assets/Live-abc.js");
+    expect([found.status, found.headers.get("cache-control")]).toEqual([200, "public, max-age=31536000, immutable"]);
+    const gone = await get("/assets/Live-old.js");
+    expect([gone.status, gone.headers.get("cache-control")]).toEqual([404, "no-store"]);
+    expect(await (await get("/p/demo-talk/live")).text()).toContain("web app");
   });
 
   it("needs a device id or a passcode, and rejects a wrong passcode", async () => {

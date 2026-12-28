@@ -82,6 +82,10 @@ export function createApp({ config, store, signSpeak, webDir, hub = new RoomHub(
   app.use("/api", (_req, res) => sendError(res, 404, "not_found", "No such API route."));
 
   if (webDir && existsSync(path.join(webDir, "index.html"))) {
+    // Built files have a new name in every version: keep them for good, and say 404 when an old one is gone.
+    app.use("/assets", express.static(path.join(webDir, "assets"), { immutable: true, maxAge: "1y" }), (_req, res) => {
+      res.set("Cache-Control", "no-store").status(404).type("text").send("Not found");
+    });
     app.use(express.static(webDir));
     // Client-side routes such as /p/demo-talk/live all load the same page.
     app.get("/{*path}", (_req, res) => res.sendFile("index.html", { root: webDir }));
