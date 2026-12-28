@@ -4,8 +4,8 @@ Narrated by you. Whiteboard scenes are drawn to your timing; app scenes are real
 live site in real mode, with an openly licensed ASL video as the presenter's camera.
 
 **How to read it.** Only the lines under "Say" are spoken. Read calmly, a little slower than you
-talk; leave a 2-second pause between scenes. Seigai is said "sai-gai" (சைகை, sign).
-Total speech: about 390 words, about 2 minutes 45 seconds with the Seigai voice gap.
+talk; leave a 2-second pause between scenes. Saigai is said "sai-gai" (சைகை, sign).
+Total speech: about 390 words, about 2 minutes 45 seconds with the Saigai voice gap.
 
 ---
 
@@ -46,16 +46,16 @@ book, and costly · No way to check
 
 ---
 
-## 3. What Seigai does (0:39–0:55) — whiteboard, four steps
+## 3. What Saigai does (0:39–0:55) — whiteboard, four steps
 
-**Picture:** a flow drawn left to right: hands signing → camera → "Seigai" (fixing a word) → a
+**Picture:** a flow drawn left to right: hands signing → camera → "Saigai" (fixing a word) → a
 speaker with sound waves → a phone with captions, and an arrow back with a question mark.
 
 **Say:**
-> So I built Seigai.
+> So I built Saigai.
 > You sign naturally to your camera.
 > Sign-Speak's IRIS model translates your signing,
-> Seigai fixes names and terms using your own slides,
+> Saigai fixes names and terms using your own slides,
 > and the room hears a clear voice — while their questions come back to you as captions.
 
 **On screen:** Sign → Fix → Speak → Questions back
@@ -65,15 +65,15 @@ speaker with sound waves → a phone with captions, and an arrow back with a que
 ## 4. Rehearse (0:55–1:24) — real app footage
 
 **Picture:** homepage → Rehearse. "Suggest from slides" adds three terms. A real take: IRIS's text
-appears while he signs, then the result card shows what IRIS heard and what Live will say. Seigai
+appears while he signs, then the result card shows what IRIS heard and what Live will say. Saigai
 added the missing "It" (underlined).
 
 **Say:**
 > First, rehearse.
-> Add your slides, and Seigai picks up the names and terms you'll use.
+> Add your slides, and Saigai picks up the names and terms you'll use.
 > Sign a practice take, and see exactly what IRIS heard,
-> next to what Seigai will say.
-> If a word is still wrong, correct it once, and Seigai remembers it.
+> next to what Saigai will say.
+> If a word is still wrong, correct it once, and Saigai remembers it.
 
 **On screen:** "Before the talk: rehearse"
 
@@ -89,7 +89,7 @@ the English appears beside him. Then only the phone, with the same words. Hold i
 > Your audience scans a code and listens on their own phones, or through the room's speakers.
 > As you sign, every line appears on your screen before it is spoken.
 
-**Stop talking from 1:38 to 1:57.** Seigai's own voice says "What is Deaf culture?" at 1:39 and
+**Stop talking from 1:38 to 1:57.** Saigai's own voice says "What is Deaf culture?" at 1:39 and
 "It is a set of beliefs, behaviors, arts, traditions, values, and shared experiences." at 1:51.
 Between them (1:41–1:50) you may say one short line:
 > If a line is wrong, drop it before anyone hears it.
@@ -120,7 +120,7 @@ The asker's voice is heard from 2:03 to 2:08, so speak before and after it.
 with a laptop, a speaker at a podium.
 
 **Say:**
-> Seigai gives Deaf presenters independence:
+> Saigai gives Deaf presenters independence:
 > their own words, their own timing, their own voice —
 > in any classroom, meeting, or conference, on any day,
 > without waiting for someone else to speak for them.
@@ -134,10 +134,10 @@ with a laptop, a speaker at a podium.
 **Picture:** the hand writes சை, it becomes the fist logo, and the link is written underneath.
 
 **Say:**
-> Seigai is live now, and free to try.
-> Open seigai.onrender.com — and let your signing speak for itself.
+> Saigai is live now, and free to try.
+> Open saigai.onrender.com — and let your signing speak for itself.
 
-**On screen:** "seigai.onrender.com · Built with Sign-Speak IRIS 5"
+**On screen:** "saigai.onrender.com · Built with Sign-Speak IRIS 5"
 
 ---
 
@@ -146,13 +146,13 @@ with a laptop, a speaker at a podium.
 ASL footage: Tyler Hetu, "Deaf culture intro", CC BY 3.0, via Wikimedia Commons.
 Illustrated people: Open Peeps by Pablo Stanley, CC0.
 Music: [track, artist, source and license; add it to the end card once chosen].
-Code: github.com/MettaSurendhar/seigai
+Code: github.com/MettaSurendhar/saigai
 
 ---
 
 ## Production notes (not spoken)
 
-- Music starts soft under the hook, stays low under the voice, drops further while Seigai's voice
+- Music starts soft under the hook, stays low under the voice, drops further while Saigai's voice
   speaks in scene 5, and rises a little for the close.
 - All recognition shown is real IRIS output from the live site; no result is staged. The
   footage is shortened, and the original ASL clip is laid back over the camera area for smooth motion.

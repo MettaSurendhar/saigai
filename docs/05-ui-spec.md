@@ -19,7 +19,7 @@
   real fist is drawn and undrawn, in a 12 s loop (`lib/writeLoop.ts`). It plays like a GIF with no
   pause button (product decision); with reduced motion it is the plain logo. The Prepare picture
   spells K-A-F-K-A in ASL (public-domain drawings from Wikimedia Commons, `public/signs/`). This page
-  and the name "Seigai" use Lexend; the rest of the app and all captions keep Atkinson Hyperlegible
+  and the name "Saigai" use Lexend; the rest of the app and all captions keep Atkinson Hyperlegible
   Next.
 - **Watch the demo** (`/demo`): a 72 s walk through Prepare, Rehearse, Share, Present and Answer that
   plays by itself in the browser, with no server and no Sign-Speak minutes. Present and Answer show one screen at
@@ -155,9 +155,9 @@ Mobile-first single page.
 
 ## Empty and error states (write real copy)
 
-- No slides: "Add your slides to help Seigai get names and terms right. You can also present
+- No slides: "Add your slides to help Saigai get names and terms right. You can also present
   without slides."
-- Camera blocked: "Seigai needs your camera to read your signing. Allow camera access in your
+- Camera blocked: "Saigai needs your camera to read your signing. Allow camera access in your
   browser's address bar, then try again."
 - Mic blocked (audience): "Allow microphone access to ask your question, or type it instead."
   → include a typed-question fallback.

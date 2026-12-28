@@ -8,7 +8,7 @@ export function Logo({ to = "/", compact = false }: { to?: string; compact?: boo
   return (
     <Link to={to} className="inline-flex items-center gap-2.5 text-lg font-extrabold text-heading">
       <LogoMark />
-      <span className={`brand-name ${compact ? "max-sm:sr-only" : ""}`}>Seigai</span>
+      <span className={`brand-name ${compact ? "max-sm:sr-only" : ""}`}>Saigai</span>
     </Link>
   );
 }

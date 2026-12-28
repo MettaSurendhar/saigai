@@ -272,7 +272,7 @@ signer's own upload), both from Wikimedia Commons.
   than Dec 23.
 - Continuous mode locks phrases in large chunks: with `eagerness: "balanced"` only 2 phrases locked
   in 35 s of fluent signing (and none of the rest reached the room); with `"eager"` 4–5 lines per
-  50 s, about every 10 s. Seigai now sends `eager` (setting `SIGN_SPEAK_EAGERNESS`).
+  50 s, about every 10 s. Saigai now sends `eager` (setting `SIGN_SPEAK_EAGERNESS`).
 - No `slr.started` events arrive with sign activity detection on; `slr.transcript.done` comes only
   after `slr.stop`. Hanging up without `slr.stop` lost the unlocked tail (10–20 s of signing);
   Stop and the session limit now send `slr.stop` and wait up to 4 s for the done event.

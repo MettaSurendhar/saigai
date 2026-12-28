@@ -4,17 +4,17 @@ Drafts for the hackathon form (see `docs/07` for the checklist). Every field mar
 is within it; re-count after editing. Replace the bracketed parts.
 
 ## Project name
-Seigai (Tamil சைகை, "sign" or "gesture")
+Saigai (Tamil சைகை, "sign" or "gesture")
 
 ## Description (1–2 sentences)
-Seigai gives Deaf presenters a live voice they control: natural ASL becomes spoken English for
+Saigai gives Deaf presenters a live voice they control: natural ASL becomes spoken English for
 the room in seconds, using their slides and rehearsal corrections to get names and terms right,
 with audience questions captioned back to them.
 
 ## Problem and target audience
 Deaf ASL presenters (students, teachers, professionals, speakers) usually depend on an interpreter
 to voice them. They cannot check what is said in their name, technical terms are often voiced
-wrong, and interpreters are scarce. Seigai lets the presenter sign naturally, see exactly what
+wrong, and interpreters are scarce. Saigai lets the presenter sign naturally, see exactly what
 the room hears, fix it before it is spoken, and read audience questions as live captions. Their
 hearing audiences get a clear voice and captions on their own phones.
 
@@ -42,11 +42,11 @@ real: mode A (continuous + sign activity detection) is accepted and ready in 3.5
 never reaches the browser.
 
 ## Technical verification
-Repository: https://github.com/MettaSurendhar/seigai. Run `npm install`, `npm test` (218 Vitest
+Repository: https://github.com/MettaSurendhar/saigai. Run `npm install`, `npm test` (236 Vitest
 tests) and `npm run dev` in mock mode; `/about` on the live site walks through a two-tab test.
 
 ## Prototype link and judge access
-https://seigai.onrender.com. No sign-in needed: open it, choose Rehearse or Go live on "Demo
+https://saigai.onrender.com. No sign-in needed: open it, choose Rehearse or Go live on "Demo
 talk", and join as audience from a phone or a second tab. Two-tab test instructions are at
 `/about`. Live through Jan 5, 2027.
 
@@ -70,7 +70,7 @@ talk", and join as audience from a phone or a second tab. Two-tab test instructi
 ## What is left (needs you)
 
 Done: real-mode tests of recognition sessions, voice, questions and limits; deployed at
-https://seigai.onrender.com on Render's free plan with a Neon Postgres (talks and usage survive
+https://saigai.onrender.com on Render's free plan with a Neon Postgres (talks and usage survive
 restarts) and Groq AI fixes; an UptimeRobot monitor visits it every 5 minutes so it never sleeps.
 
 1. **Demo video** (≤ 3 min, consenting people only, no copyrighted music): script in `docs/07`.

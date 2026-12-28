@@ -4,11 +4,28 @@ Deadline: Dec 31, 2026, 11:59 PM ET (submit by the afternoon). Site live through
 Quota: about 100 Sign-Speak minutes in total. Budget below keeps a 30-minute reserve.
 
 **Status (Dec 24, 2026):** Steps 1 and 2 are done. The code is at
-https://github.com/MettaSurendhar/seigai and the site is live at https://seigai.onrender.com
+https://github.com/MettaSurendhar/saigai and the site is live at https://saigai.onrender.com
 (free plan, Neon Postgres, Groq AI fixes; an UptimeRobot monitor visits `/api/health` every
 5 minutes so it never sleeps; a GitHub schedule was tried first but ran only every 3–7 hours). Real-mode tests of sessions, voice, questions and limits passed. Left:
 the demo video and the submission. The recognition test (Step 3) was done on Dec 27 with two
 openly licensed ASL videos; results are in `docs/03`.
+
+## Name change: Seigai → Saigai (Dec 28, 2026)
+
+The app, docs and video use **Saigai**. These places are outside the code and changed by hand:
+
+- [ ] GitHub: repository Settings → General → Repository name → `saigai` (old links redirect),
+      then `git remote set-url origin https://github.com/MettaSurendhar/saigai.git`.
+- [ ] Render: an `onrender.com` address cannot be renamed. Create a new free Web Service named
+      `saigai` from the repository, with the same settings and secret values as the old one (same
+      `DATABASE_URL`, so talks are kept). Check it, then suspend the old service: two free services
+      kept awake would use up the free monthly hours.
+- [ ] UptimeRobot: point the monitor at `https://saigai.onrender.com/api/health`.
+- [ ] Sign-Speak and Groq dashboards: only if the old name or address was entered there.
+- [ ] Submission form: name, live link, repository link and video title.
+
+If `saigai.onrender.com` turns out to be taken, change the address in docs 08, 09 and 10 and in the
+video's closing scene. The database tables keep the old spelling on purpose; nobody sees them.
 
 ## Step 1 — Put the code on GitHub (15 min)
 

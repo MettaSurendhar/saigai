@@ -6,6 +6,7 @@ export type Sql = (text: string, params?: unknown[]) => Promise<{ rows: Record<s
 
 /** Every statement the app runs, so the test fake can recognise each one. */
 export const SQL = {
+  // The tables keep the app's old spelling: renaming them would hide the talks already saved.
   schema: `create table if not exists seigai_presentations (
       id text primary key,
       data jsonb not null,

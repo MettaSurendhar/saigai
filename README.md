@@ -1,8 +1,8 @@
-# Seigai
+# Saigai
 
-*Seigai (சைகை) is Tamil for "sign" or "gesture".*
+*Saigai (சைகை) is Tamil for "sign" or "gesture".*
 
-Seigai gives a Deaf presenter a live spoken voice they control. The presenter signs
+Saigai gives a Deaf presenter a live spoken voice they control. The presenter signs
 naturally in ASL to a camera; Sign-Speak's IRIS 5 model translates it to English in real time;
 a context step fixes names and technical terms using the presenter's slides, glossary and
 rehearsal corrections; and the room hears it as natural speech. Audience questions come back to
@@ -101,7 +101,7 @@ it created. The admin passcode is exempt.
 
 ## Usage page
 
-`/usage` (admin passcode) shows how many devices used Seigai, presenters and audience, live
+`/usage` (admin passcode) shows how many devices used Saigai, presenters and audience, live
 sessions, lines spoken and questions, active devices per day, which features were used, and the
 device type, operating system and browser mix, with a CSV export of every event. Events are
 anonymous: a random device id, the feature, and coarse device facts (type, OS, browser, screen

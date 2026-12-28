@@ -4,7 +4,7 @@ import { BODY, LETTERS, VIEW_BOX } from "./logoPaths";
 type Props = { size?: number; className?: string; children?: ReactNode };
 
 /**
- * The Seigai mark: a solid fist with lines cut out of it. Decorative: always shown beside the name or a title.
+ * The Saigai mark: a solid fist with lines cut out of it. Decorative: always shown beside the name or a title.
  * Use it at 32 px or larger; the favicon has a simpler cut. Children replace the cut lines (black paths).
  */
 export function LogoMark({ size = 44, className = "text-plum-9 dark:text-plum-11", children }: Props) {

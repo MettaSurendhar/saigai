@@ -121,7 +121,7 @@ export function Live() {
   const errors = (
     <>
       {room.error && <p role="alert" className="card flex flex-wrap items-center gap-2 p-3 font-semibold text-danger"><Icon name="alert" />{room.error.message} ({room.error.code})<button type="button" className="btn btn-sm ml-auto" onClick={room.clearError}>Dismiss</button></p>}
-      {!room.connected && <p role="status" className="card flex items-center gap-2 p-3 font-semibold text-hold"><Icon name="alert" />Reconnecting to the Seigai server…</p>}
+      {!room.connected && <p role="status" className="card flex items-center gap-2 p-3 font-semibold text-hold"><Icon name="alert" />Reconnecting to the Saigai server…</p>}
     </>
   );
 

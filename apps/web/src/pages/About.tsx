@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { AppBar } from "../components/ui/AppBar";
 import { useTitle } from "../lib/useTitle";
 
-/** What Seigai is and how a judge can try it with two browser tabs. */
+/** What Saigai is and how a judge can try it with two browser tabs. */
 export function About() {
   useTitle("About");
   return (
@@ -10,13 +10,13 @@ export function About() {
     <AppBar><Link to="/" className="btn btn-ghost">Talks</Link></AppBar>
     <main id="main" className="px-4 py-10 sm:px-6">
     <article className="mx-auto max-w-3xl space-y-6 text-lg">
-      <h1 className="text-3xl font-bold">About Seigai</h1>
+      <h1 className="text-3xl font-bold">About Saigai</h1>
       <p className="text-muted">
-        <span lang="ta">சைகை</span> (seigai) is Tamil for &quot;sign&quot; or &quot;gesture&quot;.
+        <span lang="ta">சைகை</span> (saigai) is Tamil for &quot;sign&quot; or &quot;gesture&quot;.
       </p>
       <p>
-        Seigai gives a Deaf presenter a live spoken voice they control. The presenter signs naturally in ASL to a camera.
-        Sign-Speak&apos;s IRIS 5 model translates it to English in real time. Seigai fixes names and technical terms using
+        Saigai gives a Deaf presenter a live spoken voice they control. The presenter signs naturally in ASL to a camera.
+        Sign-Speak&apos;s IRIS 5 model translates it to English in real time. Saigai fixes names and technical terms using
         the presenter&apos;s slides, glossary and rehearsal corrections, and the room hears it as natural speech. Audience
         questions come back to the presenter as live captions.
       </p>
@@ -67,12 +67,12 @@ export function About() {
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">Privacy</h2>
         <p>
-          The presenter&apos;s camera video goes only to Sign-Speak for recognition; Seigai does not store video. An
+          The presenter&apos;s camera video goes only to Sign-Speak for recognition; Saigai does not store video. An
           audience member&apos;s voice is only used to caption their question and is not recorded or stored.
         </p>
         <p>
           There are no accounts. Each browser gets a random device id, so your talks stay separate from other people&apos;s.
-          Seigai counts which features are used, with the device type, operating system, browser, screen size, language
+          Saigai counts which features are used, with the device type, operating system, browser, screen size, language
           and time zone, to show how the app is used. It does not store names, IP addresses, transcripts, audio or video,
           and it counts nothing when the browser sends Do Not Track or Global Privacy Control.
         </p>

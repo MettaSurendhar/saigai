@@ -16,18 +16,18 @@ export const STEPS = [
 export type StepName = (typeof STEPS)[number]["name"];
 
 const NARRATION: [number, string][] = [
-  [0, "Add your slides. Seigai reads the names and terms on them."],
+  [0, "Add your slides. Saigai reads the names and terms on them."],
   [8_000, "Want to practise first? Sign a slide and see what IRIS 5 writes."],
-  [18_500, "IRIS wrote “deaf”. Your slides say “Deaf”, so Seigai fixes it."],
-  [22_500, "A name still wrong? Correct it once and Seigai remembers."],
+  [18_500, "IRIS wrote “deaf”. Your slides say “Deaf”, so Saigai fixes it."],
+  [22_500, "A name still wrong? Correct it once and Saigai remembers."],
   [25_500, "Go live, with or without rehearsing. People join on their phones."],
-  [34_000, "The presenter signs on stage. Seigai watches through the camera."],
-  [38_000, "Seigai turns the signing into English, live."],
+  [34_000, "The presenter signs on stage. Saigai watches through the camera."],
+  [38_000, "Saigai turns the signing into English, live."],
   [41_500, "Then it says each line out loud. This is the voice the room hears."],
   [46_000, "Everyone also reads the same words on their own phone."],
   [52_500, "Now someone has a question. They tap Raise hand and speak."],
   [62_000, "The presenter reads the question on their screen."],
-  [66_500, "They answer in ASL, and Seigai speaks it to the room again."],
+  [66_500, "They answer in ASL, and Saigai speaks it to the room again."],
 ];
 
 /** The newest entry at or before t. */
