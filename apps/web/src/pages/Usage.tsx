@@ -5,8 +5,9 @@ import { AppBar } from "../components/ui/AppBar";
 import { SessionBadges } from "../components/ui/Badges";
 import { Icon } from "../components/ui/Icon";
 import { BarList, DailyColumns } from "../components/usage/UsageCharts";
-import { DEVICE_LABELS, featureLabel, num } from "../components/usage/labels";
-import { ApiError, downloadUsageCsv, getMe, getUsageReport, passcode, signInWithPasscode, type UsagePeriod } from "../lib/api";
+import { DeviceTable, ScreenTimes } from "../components/usage/DeviceTable";
+import { DEVICE_LABELS, duration, featureLabel, num } from "../components/usage/labels";
+import { ApiError, downloadUsageCsv, getMe, getUsageReport, passcode, setDeviceCounted, signInWithPasscode, type UsagePeriod } from "../lib/api";
 import { useTitle } from "../lib/useTitle";
 
 const PERIODS: { id: UsagePeriod; label: string }[] = [
@@ -107,9 +108,24 @@ function Report() {
     }
   }
 
+  async function setCounted(id: string, counted: boolean) {
+    setSaving(true);
+    setError("");
+    try {
+      await setDeviceCounted(id, counted);
+      setReport(await getUsageReport(period));
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "That was not saved. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   const t = report?.totals;
-  const tiles: [string, number | undefined, string][] = [
+  const tiles: [string, number | string | undefined, string][] = [
     ["Devices", t?.devices, "Browsers that opened Saigai"],
+    ["Time used", t && duration(t.seconds), "With Saigai open and in use"],
+    ["Came back", t?.cameBack, "Devices used on more than one day"],
     ["Presenters", t?.presenters, "Devices that rehearsed or went live"],
     ["Audience", t?.audience, "Devices that joined a talk"],
     ["Live sessions", t?.liveSessions, "Sign-Speak sessions for presenting"],
@@ -142,11 +158,11 @@ function Report() {
         </div>
       )}
 
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" aria-label="Totals">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totals">
         {tiles.map(([label, value, hint]) => (
           <li key={label} className="card p-4">
             <span className="block text-sm font-semibold text-muted">{label}</span>
-            <b className="mt-1 block text-[30px] leading-tight text-heading tabular-nums">{value === undefined ? "–" : num(value)}</b>
+            <b className="mt-1 block text-[30px] leading-tight text-heading tabular-nums">{value === undefined ? "–" : typeof value === "string" ? value : num(value)}</b>
             <span className="mt-1 block text-[13px] leading-snug text-muted">{hint}</span>
           </li>
         ))}
@@ -154,7 +170,7 @@ function Report() {
 
       {!report ? (
         !error && <p role="status" className="text-muted">Loading usage…</p>
-      ) : report.totals.events === 0 ? (
+      ) : report.totals.events === 0 && report.leftOut.length === 0 ? (
         <div className="card grid place-items-center gap-2 p-10 text-center">
           <h2 className="text-xl font-bold">No usage in this period</h2>
           <p className="text-muted">Counts appear here as people open talks, rehearse and join.</p>
@@ -162,6 +178,8 @@ function Report() {
       ) : (
         <>
           <DailyColumns days={report.byDay} />
+          <DeviceTable people={report.people} leftOut={report.leftOut} total={report.totals.devices} timeSince={report.timeSince} busy={saving} onCounted={(id, counted) => void setCounted(id, counted)} />
+          <ScreenTimes screens={report.screens} />
           <BarList title="Features used" hint="How many times each feature was used. Hover for the number of devices." rows={report.features} measure="events" label={featureLabel} limit={14} />
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-3">
             <BarList title="Device type" rows={report.deviceTypes} measure="devices" label={(n) => DEVICE_LABELS[n] ?? n} />

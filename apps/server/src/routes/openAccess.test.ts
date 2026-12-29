@@ -92,4 +92,25 @@ describe("open access (no sign-in)", () => {
     expect(stored[0]?.device).toMatchObject({ screen: "1440x900", tz: "Asia/Kolkata" });
     expect(JSON.stringify(stored)).not.toMatch(/127\.0\.0\.1/);
   });
+
+  it("lets only the admin leave a device out of the counts, and count it again", async () => {
+    const { call } = await start();
+    const event = { sessionId: A, events: [{ type: "time_spent", t: Date.now(), props: { page: "/", seconds: 30 } }] };
+    for (const device of [A, B]) expect((await call("POST", "/api/usage-events", { device }, event)).status).toBe(204);
+    const totals = async () => (await call("GET", "/api/analytics/summary?days=7", { passcode: "admin" })).data.totals;
+    expect(await totals()).toMatchObject({ devices: 2, seconds: 60 });
+    expect((await call("POST", "/api/analytics/counted", { device: A }, { device: A, counted: false })).status).toBe(401);
+    expect((await call("POST", "/api/analytics/counted", { passcode: "admin" }, { device: "nope", counted: false })).status).toBe(400);
+    expect((await call("POST", "/api/analytics/counted", { passcode: "admin" }, { device: A, counted: false })).status).toBe(204);
+    expect(await totals()).toMatchObject({ devices: 1, seconds: 30 });
+    await call("POST", "/api/analytics/counted", { passcode: "admin" }, { device: A, counted: true });
+    expect(await totals()).toMatchObject({ devices: 2, seconds: 60 });
+  });
+
+  it("slows down guessing the passcode, without blocking visitors", async () => {
+    const { call } = await start();
+    for (let i = 0; i < 10; i++) expect((await call("GET", "/api/me", { passcode: `guess${i}` })).status).toBe(401);
+    expect((await call("GET", "/api/me", { passcode: "admin" })).status).toBe(429);
+    expect((await call("GET", "/api/me", { device: A })).status).toBe(200);
+  });
 });

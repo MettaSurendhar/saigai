@@ -73,7 +73,7 @@ export function About() {
         </p>
         <p>
           There are no accounts. Each browser gets a random device id, so your talks stay separate from other people&apos;s.
-          Saigai counts which features are used, with the device type, operating system, browser, screen size, language
+          Saigai counts which features are used and for how long, with the device type, operating system, browser, screen size, language
           and time zone, to show how the app is used. It does not store names, IP addresses, transcripts, audio or video,
           and it counts nothing when the browser sends Do Not Track or Global Privacy Control.
         </p>

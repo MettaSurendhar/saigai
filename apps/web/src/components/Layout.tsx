@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { setUsageRole, track } from "../lib/analytics";
+import { measureTime, timeOn } from "../lib/timeSpent";
 
 /** The page name without talk ids or room codes, so the counts stay anonymous. */
 const pageName = (path: string) =>
@@ -12,9 +13,11 @@ let lastView = { page: "", t: 0 };
 /** Skip link plus the page. Each page draws its own app bar. */
 export function Layout() {
   const { pathname } = useLocation();
+  useEffect(() => measureTime(pageName(window.location.pathname)), []);
   useEffect(() => {
     if (pathname.startsWith("/r/")) setUsageRole("audience");
     const page = pageName(pathname);
+    timeOn(page);
     if (lastView.page === page && Date.now() - lastView.t < 1000) return;
     lastView = { page, t: Date.now() };
     track("page_view", { page });

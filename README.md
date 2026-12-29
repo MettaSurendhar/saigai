@@ -112,7 +112,7 @@ For the real API, set `MOCK_SIGN_SPEAK=false` and `SIGN_SPEAK_API_KEY` in `.env`
 
 | Command | What it does |
 |---|---|
-| `npm test` | 236 unit and integration tests |
+| `npm test` | 244 unit and integration tests |
 | `npm run typecheck`, `npm run lint` | Static checks |
 | `npm run build`, `npm start` | Production build, served by one Node server |
 
@@ -144,7 +144,7 @@ packages/shared   Event and data types checked with zod, used by both
 - Light and dark themes, reduced motion, and layouts from small phones to laptops.
 - Saigai does not store video, audio or live transcripts. Camera video goes only to Sign-Speak.
   When the AI step is on, the text of some lines, with the slide text, is sent to Groq.
-- There are no accounts. Usage counts are anonymous, and off when the browser sends Do Not Track.
+- There are no accounts. Usage counts, including time in the app, are anonymous, and off when the browser sends Do Not Track.
 
 ## Known limits
 

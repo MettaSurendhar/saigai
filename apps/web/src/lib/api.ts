@@ -118,6 +118,11 @@ export async function getUsageReport(days: UsagePeriod): Promise<UsageReport> {
   return (await request(`/api/analytics/summary?days=${days}`)) as UsageReport;
 }
 
+/** Admin only: leaves a browser out of every number, or counts it again. */
+export async function setDeviceCounted(device: string, counted: boolean): Promise<void> {
+  await request("/api/analytics/counted", { method: "POST", body: { device, counted } });
+}
+
 /** Admin only: every usage event as a CSV file. */
 export async function downloadUsageCsv(days: UsagePeriod): Promise<Blob> {
   return (await request(`/api/analytics/events.csv?days=${days}`, { blob: true })) as Blob;

@@ -37,5 +37,26 @@ export const featureLabel = (type: string) => FEATURE_LABELS[type] ?? type.repla
 
 export const DEVICE_LABELS: Record<string, string> = { mobile: "Phone", tablet: "Tablet", desktop: "Computer" };
 
+/** Plain names for the screens in "Time by screen". */
+const SCREEN_LABELS: Record<string, string> = {
+  "/": "Home",
+  "/demo": "Watch the demo",
+  "/about": "About",
+  "/p/:id/rehearse": "Rehearse",
+  "/p/:id/live": "Go live (presenter)",
+  "/r/:code": "Listening to a talk (audience)",
+  "/r/:code/screen": "Caption screen",
+};
+export const screenLabel = (page: string) => SCREEN_LABELS[page] ?? page;
+
+/** 45 s, 12 min, 1 h 5 min. */
+export function duration(seconds: number): string {
+  if (seconds < 60) return `${Math.round(seconds)} s`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} min`;
+  const rest = minutes % 60;
+  return `${nf.format(Math.floor(minutes / 60))} h${rest ? ` ${rest} min` : ""}`;
+}
+
 const nf = new Intl.NumberFormat();
 export const num = (n: number) => nf.format(n);

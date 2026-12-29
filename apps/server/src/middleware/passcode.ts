@@ -33,11 +33,26 @@ export const validVisitorId = (value: unknown): string | undefined =>
 export const roleOf = (res: Response): Role => res.locals.role as Role;
 export const visitorOf = (res: Response): string | undefined => res.locals.visitorId as string | undefined;
 
-/** Who is calling: a passcode holder, or an anonymous device (x-visitor-id). */
+const MAX_WRONG = 10;
+const WRONG_WINDOW_MS = 60_000;
+
+/** Who is calling: a passcode holder, or an anonymous device (x-visitor-id). Guessing passcodes is slowed per address. */
 export function identify(config: Config): RequestHandler {
+  const wrong = new Map<string, { count: number; resetAt: number }>();
   return (req, res, next) => {
     const sent = decodeHeader(req.get("x-presenter-passcode") ?? "");
+    const now = Date.now();
+    const key = req.ip ?? "unknown";
+    if (sent && (wrong.get(key)?.resetAt ?? 0) > now && wrong.get(key)!.count >= MAX_WRONG) {
+      return sendError(res, 429, "rate_limited", "Too many wrong passcodes. Wait a minute, then try again.");
+    }
     const role = passcodeRole(sent, config);
+    if (sent && !role) {
+      for (const [k, w] of wrong) if (w.resetAt <= now) wrong.delete(k);
+      const entry = wrong.get(key) ?? { count: 0, resetAt: now + WRONG_WINDOW_MS };
+      entry.count++;
+      wrong.set(key, entry);
+    }
     if (sent && !role) return sendError(res, 401, "invalid_passcode", "That passcode is not right. Try again.");
     res.locals.role = role ?? "visitor";
     res.locals.visitorId = validVisitorId(req.get("x-visitor-id"));

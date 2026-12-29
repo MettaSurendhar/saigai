@@ -33,12 +33,42 @@ describe("summarize", () => {
       { t: t0 + DAY, type: "question_received", v: "b" },
     ];
     const report = summarize(events, t0 - DAY, t0 + DAY);
-    expect(report.totals).toEqual({ devices: 3, presenters: 1, audience: 2, events: 7, liveSessions: 1, linesVoiced: 1, questions: 1 });
+    expect(report.totals).toEqual({ devices: 3, presenters: 1, audience: 2, events: 7, liveSessions: 1, linesVoiced: 1, questions: 1, cameBack: 1, seconds: 0 });
     expect(report.byDay.map((d) => d.devices)).toEqual([0, 1, 3]);
     expect(report.features.find((f) => f.name === "audience_join")).toEqual({ name: "audience_join", events: 2, devices: 2 });
     expect(report.features.some((f) => f.name === "page_view")).toBe(false);
     expect(report.deviceTypes).toEqual([{ name: "mobile", events: 2, devices: 2 }, { name: "desktop", events: 1, devices: 1 }]);
     expect(report.recent[0]?.type).toBe("question_received");
+  });
+
+  it("adds up time for each device and screen, and never trusts a huge report", () => {
+    const events = [
+      { t: t0, type: "time_spent", v: "a", device: laptop, props: { page: "/", seconds: 40 } },
+      { t: t0 + DAY, type: "time_spent", v: "a", props: { page: "/p/:id/live", seconds: 120 } },
+      { t: t0 + DAY, type: "time_spent", v: "b", device: phone, role: "audience" as const, props: { page: "/r/:code", seconds: 999_999 } },
+      { t: t0 + DAY, type: "time_spent", v: "b", props: { page: "/r/:code", seconds: -5 } },
+    ];
+    const report = summarize(events, t0 - DAY, t0 + DAY);
+    expect(report.totals).toMatchObject({ seconds: 310, cameBack: 1 });
+    expect(report.people.find((d) => d.id === "a")).toMatchObject({ seconds: 160, days: 2, os: "Windows", audience: false });
+    expect(report.screens).toEqual([{ name: "/r/:code", seconds: 150, devices: 1 }, { name: "/p/:id/live", seconds: 120, devices: 1 }, { name: "/", seconds: 40, devices: 1 }]);
+    expect(report.timeSince).toBe(t0);
+    expect(report.features).toEqual([]);
+    expect(report.recent).toEqual([]);
+  });
+
+  it("leaves the owner's browsers out, even when that was chosen before the period, and can count them again", () => {
+    const events = [
+      { t: t0 - 9 * DAY, type: "not_counted", v: "me", props: { on: true } },
+      { t: t0, type: "talk_created", v: "me", device: laptop },
+      { t: t0, type: "page_view", v: "a", device: phone },
+    ];
+    const report = summarize(events, t0 - DAY, t0 + DAY);
+    expect(report.totals).toMatchObject({ devices: 1, presenters: 0, events: 1 });
+    expect(report.leftOut).toEqual([{ id: "me", type: "desktop", os: "Windows", browser: "Chrome", last: t0 }]);
+    const again = summarize([...events, { t: t0 + 1, type: "not_counted", v: "me", props: { on: false } }], t0 - DAY, t0 + DAY);
+    expect(again.totals.devices).toBe(2);
+    expect(again.leftOut).toEqual([]);
   });
 
   it("shows the admin's own events but never counts them as a device", () => {

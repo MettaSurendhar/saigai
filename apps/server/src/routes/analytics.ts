@@ -1,13 +1,16 @@
 import { Router } from "express";
+import { z } from "zod";
 import { clientUsageSchema } from "@signstage/shared";
 import type { UsageLog } from "../analytics/eventLog";
-import { summarize } from "../analytics/summary";
+import { NOT_COUNTED, splitCounted, summarize } from "../analytics/summary";
 import { parseUserAgent } from "../analytics/userAgent";
-import { requireAdmin, roleOf, visitorOf } from "../middleware/passcode";
+import { sendError } from "../http";
+import { requireAdmin, roleOf, validVisitorId, visitorOf } from "../middleware/passcode";
 import { rateLimit } from "../middleware/rateLimit";
 import { parseBody } from "./params";
 
 const DAY = 86_400_000;
+const countedSchema = z.object({ device: z.string(), counted: z.boolean() });
 const periodStart = (days: string | undefined, now: number) => (days === "all" ? 0 : now - Math.min(365, Math.max(1, Number(days) || 30)) * DAY);
 const csvCell = (v: unknown) => {
   const text = v === undefined ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
@@ -34,13 +37,25 @@ export function analyticsRoutes(log: UsageLog): Router {
   router.get("/analytics/summary", requireAdmin, async (req, res) => {
     const now = Date.now();
     const from = periodStart(String(req.query.days ?? "30"), now);
-    const events = await log.read(from);
-    const first = events[0]?.t ?? now;
+    // All of them: a browser may have been left out before this period began.
+    const events = await log.read();
+    const first = splitCounted(events).counted[0]?.t ?? now;
     res.json(summarize(events, from === 0 ? first : from, now));
   });
 
+  /** Leaves one browser (the owner's own) out of every number, or counts it again. Nothing is deleted. */
+  router.post("/analytics/counted", requireAdmin, (req, res) => {
+    const body = parseBody(countedSchema, req, res);
+    if (!body) return;
+    const v = validVisitorId(body.device);
+    if (!v) return sendError(res, 400, "bad_device", "That device was not found.");
+    log.record({ type: NOT_COUNTED, v, props: { on: !body.counted } });
+    res.status(204).end();
+  });
+
   router.get("/analytics/events.csv", requireAdmin, async (req, res) => {
-    const events = await log.read(periodStart(String(req.query.days ?? "all"), Date.now()));
+    const from = periodStart(String(req.query.days ?? "all"), Date.now());
+    const events = splitCounted(await log.read()).counted.filter((e) => e.t >= from);
     const rows = [["time", "event", "device_id", "session", "role", "device_type", "os", "browser", "screen", "language", "time_zone", "details"]];
     for (const e of events) {
       rows.push([new Date(e.t).toISOString(), e.type, e.v, e.s ?? "", e.role ?? "", e.device?.type ?? "", e.device?.os ?? "", e.device?.browser ?? "", e.device?.screen ?? "", e.device?.lang ?? "", e.device?.tz ?? "", e.props ? JSON.stringify(e.props) : ""].map(csvCell));

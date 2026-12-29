@@ -35,7 +35,7 @@ audience joins with a four-letter room code or a QR code.
 | Audience | `/r/:code` | Voice, captions, current slide, raise a hand |
 | Caption screen | `/r/:code/screen` | Large captions for a projector |
 | About | `/about` | How to test the app, privacy and accessibility |
-| Usage | `/usage` | Anonymous usage charts (admin passcode) |
+| Usage | `/usage` | Who used Saigai, for how long, on what devices (admin passcode) |
 
 ## What each part must do
 
@@ -65,7 +65,7 @@ appears on the presenter's screen while it is spoken. Typing a question always w
 - An audience member's voice is used only to caption their question. It is not stored.
 - When the AI step of the context fixer is on, the text of some lines is sent to Groq, with the
   talk's terms and nearby slide text.
-- Usage counts are anonymous: a random device id, the feature used, and coarse device facts. No
+- Usage counts are anonymous: a random device id, the feature used, time in the app, and coarse device facts. No
   names, IP addresses, transcripts, audio or video. Nothing is counted when the browser sends Do Not
   Track or Global Privacy Control.
 
